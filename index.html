@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CaptionBona AI — Caption &amp; Business Name Generator for Sellers</title>
+<meta name="description" content="Generate ready-to-post captions for WhatsApp, Instagram, TikTok and X, plus business name ideas. Built for Nigerian sellers. Free 5 generations a day. Template-based, works instantly in your browser.">
+<meta name="theme-color" content="#111111">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://captionbona-ai.vercel.app/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CaptionBona AI — Captions that sell. Names that stick.">
+<meta property="og:description" content="Ready-to-post captions for WhatsApp, Instagram, TikTok and X, plus business name ideas for Nigerian sellers.">
+<meta property="og:url" content="https://captionbona-ai.vercel.app/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CaptionBona AI">
+<meta name="twitter:description" content="Caption and business name generator for sellers. Free 5 generations a day.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"CaptionBona AI","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Template-based caption and business name generator for sellers.","offers":{"@type":"Offer","price":"0","priceCurrency":"NGN"}}
+</script>
+<style>
+  :root{
+    --cream:#FFF6E5; --paper:#FFFDF7; --ink:#111111; --yellow:#FFC800;
+    --green:#0B7A3E; --green-dark:#075E2F; --red:#D93A2B; --muted:#5A5346;
+    --border:3px solid var(--ink); --shadow:6px 6px 0 var(--ink);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--cream);color:var(--ink);
+    font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.5}
+  h1,h2,h3{font-family:"Arial Black",Arial,Helvetica,sans-serif;line-height:1.05;margin:0}
+  a{color:inherit}
+  button{font-family:inherit;cursor:pointer}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+
+  /* Header */
+  header{background:var(--ink);color:#fff;position:sticky;top:0;z-index:20}
+  .bar{display:flex;align-items:center;gap:12px;padding:12px 0}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;font-size:20px;letter-spacing:-.02em}
+  .mark{background:var(--yellow);color:var(--ink);width:40px;height:40px;display:grid;place-items:center;
+    font-family:"Arial Black",Arial,sans-serif;font-size:16px;border:2px solid #fff;flex:none}
+  .logo small{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow)}
+  .bar nav{margin-left:auto;display:flex;gap:18px;align-items:center}
+  .bar nav a{color:#fff;text-decoration:none;font-weight:700;font-size:14px}
+  .bar nav a:hover{text-decoration:underline;text-underline-offset:4px}
+  .btn{display:inline-block;border:var(--border);background:var(--paper);color:var(--ink);
+    font-weight:900;padding:12px 20px;text-decoration:none;font-size:15px;box-shadow:4px 4px 0 var(--ink);
+    transition:transform .08s, box-shadow .08s;text-align:center}
+  .btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+  .btn-green{background:var(--green);color:#fff}
+  .btn-yellow{background:var(--yellow);color:var(--ink)}
+  .btn-black{background:var(--ink);color:#fff;box-shadow:4px 4px 0 rgba(0,0,0,.35)}
+  .btn[disabled]{opacity:.55;cursor:not-allowed}
+  .bar .btn{padding:9px 16px;box-shadow:3px 3px 0 #fff}
+
+  /* Hero */
+  .hero{padding:52px 0 36px;border-bottom:var(--border)}
+  .kicker{display:inline-block;background:var(--green);color:#fff;font-weight:900;font-size:12px;
+    letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;border:2px solid var(--ink)}
+  .hero h1{font-size:clamp(38px,7vw,72px);letter-spacing:-.02em;text-transform:uppercase;margin:18px 0 14px}
+  .hero h1 .hl{background:var(--yellow);padding:0 10px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  .hero p.lead{font-size:19px;max-width:640px;margin:0 0 22px}
+  .hero-points{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .hero-points span{background:var(--paper);border:2px solid var(--ink);font-weight:700;font-size:13px;padding:7px 12px}
+
+  /* Tool */
+  .tool{padding:36px 0 10px}
+  .tabs{display:flex;gap:0;border:var(--border);background:var(--paper);box-shadow:var(--shadow);max-width:640px}
+  .tab{flex:1;background:var(--paper);border:0;border-right:var(--border);padding:16px 10px;
+    font-weight:900;font-size:16px;text-transform:uppercase;letter-spacing:.02em}
+  .tab:last-child{border-right:0}
+  .tab[aria-selected="true"]{background:var(--yellow)}
+  .panel{display:none;margin-top:26px}
+  .panel.active{display:block}
+  .grid{display:grid;grid-template-columns:420px 1fr;gap:28px;align-items:start}
+  .card{background:var(--paper);border:var(--border);box-shadow:var(--shadow);padding:24px}
+  .card h2{font-size:24px;text-transform:uppercase;margin-bottom:6px}
+  .card .sub{color:var(--muted);margin:0 0 20px;font-size:14px}
+  label{display:block;font-weight:900;font-size:13px;text-transform:uppercase;letter-spacing:.08em;margin:18px 0 8px}
+  label:first-of-type{margin-top:0}
+  .optional{font-weight:700;text-transform:none;letter-spacing:0;color:var(--muted)}
+  input[type="text"],select{width:100%;border:2px solid var(--ink);background:#fff;color:var(--ink);
+    padding:13px 14px;font-size:16px;font-family:inherit;border-radius:0}
+  input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:2px solid var(--ink);background:#fff;padding:9px 14px;font-weight:700;font-size:14px;border-radius:999px}
+  .chip[aria-pressed="true"]{background:var(--ink);color:var(--yellow)}
+  .generate{width:100%;margin-top:24px;font-size:17px;padding:16px}
+  .counter{display:flex;align-items:center;gap:10px;margin-top:16px;font-weight:700;font-size:14px}
+  .counter .pill{background:var(--yellow);border:2px solid var(--ink);padding:4px 12px;font-weight:900}
+  .counter.premium .pill{background:var(--green);color:#fff}
+  .notice{display:none;margin-top:16px;border:2px solid var(--ink);background:#FFE9E4;padding:14px;font-weight:700;font-size:14px}
+  .notice.show{display:block}
+  .notice a{color:var(--green-dark)}
+
+  .results-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+  .results-head h2{font-size:24px;text-transform:uppercase}
+  .results-head .btn{margin-left:auto;padding:9px 16px}
+  .empty{border:3px dashed var(--ink);background:transparent;padding:38px 24px;text-align:center;color:var(--muted);font-weight:700}
+  .empty strong{display:block;color:var(--ink);font-size:19px;margin-bottom:6px}
+  .result{background:var(--paper);border:var(--border);box-shadow:5px 5px 0 var(--ink);padding:18px;margin-bottom:16px}
+  .result-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .num{background:var(--green);color:#fff;font-family:"Arial Black",Arial,sans-serif;width:30px;height:30px;
+    display:grid;place-items:center;font-size:14px;flex:none}
+  .result-top .tag{font-weight:900;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .copy{margin-left:auto;border:2px solid var(--ink);background:var(--yellow);font-weight:900;
+    padding:8px 16px;font-size:14px;box-shadow:3px 3px 0 var(--ink)}
+  .copy:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+  .copy.copied{background:var(--green);color:#fff}
+  .result p{margin:0;white-space:pre-wrap;word-break:break-word}
+  .result .tags{margin-top:10px;color:var(--green-dark);font-weight:700;font-size:14px}
+  .name-result{display:flex;align-items:center;gap:12px}
+  .name-result p{font-family:"Arial Black",Arial,sans-serif;font-size:20px}
+  .hint{font-size:13px;color:var(--muted);margin-top:14px}
+
+  /* Sections */
+  section.block{padding:48px 0;border-top:var(--border);margin-top:40px}
+  section.block h2{font-size:clamp(28px,4.5vw,42px);text-transform:uppercase;margin-bottom:12px}
+  section.block .lead{max-width:640px;margin:0 0 28px;font-size:17px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .step{background:var(--paper);border:var(--border);box-shadow:var(--shadow);padding:22px}
+  .step .n{font-family:"Arial Black",Arial,sans-serif;font-size:34px;color:var(--green)}
+  .step h3{font-size:18px;text-transform:uppercase;margin:8px 0}
+  .step p{margin:0;color:var(--muted)}
+
+  .pricing{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+  .price-card{background:var(--paper);border:var(--border);box-shadow:var(--shadow);padding:26px}
+  .price-card.premium-card{background:var(--yellow)}
+  .price-card h3{font-size:20px;text-transform:uppercase}
+  .price{font-family:"Arial Black",Arial,sans-serif;font-size:42px;margin:12px 0 2px}
+  .price small{font-size:16px;font-family:Arial,sans-serif;font-weight:700}
+  .price-card ul{margin:16px 0 22px;padding-left:20px}
+  .price-card li{margin-bottom:8px;font-weight:600}
+  .price-card .btn{width:100%}
+  .unlock{margin-top:18px;border-top:2px solid var(--ink);padding-top:16px}
+  .unlock p{font-size:14px;margin:0 0 10px}
+  .unlock-row{display:flex;gap:10px}
+  .unlock-row input{flex:1;min-width:0;text-transform:uppercase}
+  .unlock-row .btn{flex:none}
+  .unlock-msg{font-weight:900;font-size:14px;margin-top:10px;min-height:20px}
+  .unlock-msg.ok{color:var(--green-dark)}
+  .unlock-msg.bad{color:var(--red)}
+
+  details{background:var(--paper);border:var(--border);padding:16px 20px;margin-bottom:14px}
+  summary{font-weight:900;cursor:pointer;font-size:16px}
+  details p{margin:12px 0 4px;color:var(--muted)}
+
+  footer{background:var(--ink);color:#fff;padding:36px 0;margin-top:56px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+  footer p{margin:0;color:#D8D2C4;font-size:14px;max-width:640px}
+  footer a{color:var(--yellow);font-weight:700}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);
+    background:var(--ink);color:#fff;font-weight:900;padding:13px 22px;border:2px solid #fff;
+    transition:transform .2s;z-index:50;max-width:92vw;text-align:center}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+
+  @media (max-width:860px){
+    .grid{grid-template-columns:1fr}
+    .steps,.pricing{grid-template-columns:1fr}
+    .bar nav a{display:none}
+    .hero{padding:36px 0 28px}
+    .card{padding:20px}
+    .tab{font-size:14px;padding:14px 6px}
+    .unlock-row{flex-direction:column}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="CaptionBona AI home">
+      <span class="mark">CB</span>
+      <span>CaptionBona AI<small>Captions &amp; names</small></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#tool">Generator</a>
+      <a href="#how">How it works</a>
+      <a href="#premium">Premium</a>
+      <a class="btn btn-yellow" href="#tool">Start free</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <span class="kicker">For WhatsApp, Instagram, TikTok &amp; X sellers</span>
+    <h1>Captions that <span class="hl">sell.</span><br>Names that stick.</h1>
+    <p class="lead">Type what you sell, pick your style, and get 5 ready-to-post captions with hashtags — or 10 business name ideas. Copy, paste, post. No sign-up to start.</p>
+    <a class="btn btn-green" href="#tool">Generate my caption</a>
+    <a class="btn" href="#premium">See Premium — ₦1,500/month</a>
+    <div class="hero-points">
+      <span>5 free generations every day</span>
+      <span>Works on your phone</span>
+      <span>No account needed</span>
+      <span>Honest, template-based</span>
+    </div>
+  </div>
+
+  <div class="wrap tool" id="tool">
+    <div class="tabs" role="tablist" aria-label="Generator type">
+      <button class="tab" role="tab" id="tab-captions" aria-selected="true" aria-controls="panel-captions">Caption generator</button>
+      <button class="tab" role="tab" id="tab-names" aria-selected="false" aria-controls="panel-names">Business names</button>
+    </div>
+
+    <!-- CAPTIONS -->
+    <div class="panel active" id="panel-captions" role="tabpanel" aria-labelledby="tab-captions">
+      <div class="grid">
+        <div class="card">
+          <h2>Your caption</h2>
+          <p class="sub">Fill this in. The more specific you are, the better the caption sounds.</p>
+
+          <label for="product">What are you selling?</label>
+          <input type="text" id="product" placeholder="e.g. Ankara two-piece set, fresh meat pie" maxlength="90" autocomplete="off">
+
+          <label for="location">Location <span class="optional">(optional)</span></label>
+          <input type="text" id="location" placeholder="e.g. Abeokuta, Lagos, Abuja" maxlength="50" autocomplete="off">
+
+          <label for="price">Price <span class="optional">(optional)</span></label>
+          <input type="text" id="price" placeholder="e.g. 8500 or ₦8,500" maxlength="30" inputmode="decimal" autocomplete="off">
+
+          <label>Category</label>
+          <div class="chips" id="category-chips" role="group" aria-label="Category">
+            <button type="button" class="chip" data-value="fashion" aria-pressed="true">Fashion</button>
+            <button type="button" class="chip" data-value="food" aria-pressed="false">Food</button>
+            <button type="button" class="chip" data-value="beauty" aria-pressed="false">Beauty</button>
+            <button type="button" class="chip" data-value="phones" aria-pressed="false">Phones &amp; gadgets</button>
+            <button type="button" class="chip" data-value="services" aria-pressed="false">Services</button>
+            <button type="button" class="chip" data-value="general" aria-pressed="false">General</button>
+          </div>
+
+          <label>Tone</label>
+          <div class="chips" id="tone-chips" role="group" aria-label="Tone">
+            <button type="button" class="chip" data-value="friendly" aria-pressed="true">Friendly</button>
+            <button type="button" class="chip" data-value="bold" aria-pressed="false">Bold sales</button>
+            <button type="button" class="chip" data-value="luxury" aria-pressed="false">Luxury</button>
+            <button type="button" class="chip" data-value="funny" aria-pressed="false">Funny</button>
+          </div>
+
+          <label>Platform</label>
+          <div class="chips" id="platform-chips" role="group" aria-label="Platform">
+            <button type="button" class="chip" data-value="whatsapp" aria-pressed="true">WhatsApp</button>
+            <button type="button" class="chip" data-value="instagram" aria-pressed="false">Instagram</button>
+            <button type="button" class="chip" data-value="tiktok" aria-pressed="false">TikTok</button>
+            <button type="button" class="chip" data-value="x" aria-pressed="false">X</button>
+          </div>
+
+          <button class="btn btn-green generate" id="generate-captions">Generate 5 captions</button>
+          <div class="counter" id="counter-captions"></div>
+          <div class="notice" id="limit-captions"></div>
+        </div>
+
+        <div>
+          <div class="results-head">
+            <h2>Your captions</h2>
+            <button class="btn btn-yellow" id="regen-captions" hidden>↻ Regenerate</button>
+          </div>
+          <div id="caption-results" aria-live="polite">
+            <div class="empty"><strong>Nothing here yet</strong>Fill the form and tap “Generate 5 captions”. Your options will appear here, ready to copy.</div>
+          </div>
+          <p class="hint">Tip: edit any caption before posting — add your size, colour, delivery area or a real customer quote. Real details sell better than any template.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- NAMES -->
+    <div class="panel" id="panel-names" role="tabpanel" aria-labelledby="tab-names">
+      <div class="grid">
+        <div class="card">
+          <h2>Business name ideas</h2>
+          <p class="sub">Give us one keyword — your name, your area, or a word you like — and we will mix 10 name ideas from it.</p>
+
+          <label for="keyword">Keyword</label>
+          <input type="text" id="keyword" placeholder="e.g. Bona, Zara, Kemi, Royal" maxlength="30" autocomplete="off">
+
+          <label for="biz-type">Business type</label>
+          <select id="biz-type">
+            <option value="fashion">Fashion / clothing</option>
+            <option value="food">Food / catering</option>
+            <option value="beauty">Beauty / cosmetics</option>
+            <option value="phones">Phones &amp; gadgets</option>
+            <option value="services">Services</option>
+            <option value="general" selected>General shop / store</option>
+          </select>
+
+          <button class="btn btn-green generate" id="generate-names">Generate 10 names</button>
+          <div class="counter" id="counter-names"></div>
+          <div class="notice" id="limit-names"></div>
+        </div>
+
+        <div>
+          <div class="results-head">
+            <h2>Name ideas</h2>
+            <button class="btn btn-yellow" id="regen-names" hidden>↻ Regenerate</button>
+          </div>
+          <div id="name-results" aria-live="polite">
+            <div class="empty"><strong>Your name ideas will show here</strong>Enter a keyword and tap “Generate 10 names”.</div>
+          </div>
+          <p class="hint">Before you print a banner: check the name is not already taken — search it on Instagram, WhatsApp and Google, and check availability when you register your business name (CAC). A name idea here is not a guarantee it is free to use.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="block" id="how">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <p class="lead">No long process. Three steps and your post is ready.</p>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><h3>Say what you sell</h3><p>Product, location and price if you want it in the caption. Pick a category, tone and platform.</p></div>
+        <div class="step"><div class="n">2</div><h3>Pick your favourite</h3><p>You get 5 different caption options with hashtags, or 10 business name ideas. Not feeling them? Regenerate.</p></div>
+        <div class="step"><div class="n">3</div><h3>Copy and post</h3><p>One tap copies the full caption. Paste it on WhatsApp Status, Instagram, TikTok or X and post.</p></div>
+      </div>
+      <p class="hint" style="margin-top:20px"><strong>Honest note:</strong> CaptionBona AI is template-based. It mixes proven caption patterns with your own words, right in your browser — there is no account and nothing you type is sent to a server. It will not magically bring customers; a clear photo, fair price and fast replies still do the heavy work.</p>
+    </div>
+  </section>
+
+  <section class="block" id="premium">
+    <div class="wrap">
+      <h2>Free vs Premium</h2>
+      <p class="lead">Start free. Upgrade only if you post every day and keep hitting the daily limit.</p>
+      <div class="pricing">
+        <div class="price-card">
+          <h3>Free</h3>
+          <div class="price">₦0</div>
+          <ul>
+            <li>5 generations every day (captions + names)</li>
+            <li>All categories, tones and platforms</li>
+            <li>Hashtags and one-tap copy</li>
+            <li>No sign-up</li>
+          </ul>
+          <a class="btn" href="#tool">Use it free</a>
+        </div>
+        <div class="price-card premium-card">
+          <h3>Premium</h3>
+          <div class="price">₦1,500 <small>/ month</small></div>
+          <p style="margin:0;font-weight:700">or $5 / month outside Nigeria</p>
+          <ul>
+            <li>Unlimited generations on this device</li>
+            <li>Everything in Free</li>
+            <li>Pay by bank transfer — arranged on WhatsApp</li>
+            <li>Unlock code sent to you after payment</li>
+          </ul>
+          <a class="btn btn-green" id="whatsapp-pay" href="#" target="_blank" rel="noopener">Pay on WhatsApp — 0802 452 4764</a>
+          <button class="btn" id="paystack-pay" style="margin-top:12px" disabled>Pay with Paystack (coming soon)</button>
+
+          <div class="unlock">
+            <p><strong>Already paid?</strong> Enter the unlock code the owner sent you. It is saved on this device, so you only enter it once.</p>
+            <div class="unlock-row">
+              <input type="text" id="unlock-code" placeholder="Enter unlock code" autocomplete="off" aria-label="Premium unlock code">
+              <button class="btn btn-black" id="unlock-btn">Unlock</button>
+            </div>
+            <div class="unlock-msg" id="unlock-msg" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+      <p class="hint">Premium unlocks this browser on this device. If you clear your browser data or change phones, message us on WhatsApp and we will re-send your code. No auto-renewal — you only pay again if you want another month.</p>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <div class="wrap">
+      <h2>Questions</h2>
+      <details><summary>Is this real AI?</summary><p>It is template-based. CaptionBona mixes hand-written caption patterns for each category, tone and platform with the words you type, entirely in your browser. That is why it is instant, free to run and works without an account. We would rather tell you plainly than pretend.</p></details>
+      <details><summary>Why only 5 free generations a day?</summary><p>Five is enough to post daily for most sellers. The limit keeps the free version sustainable and Premium (₦1,500/month) removes it for people who post a lot. Your counter resets every day.</p></details>
+      <details><summary>How do I pay for Premium?</summary><p>Tap the WhatsApp button above (0802 452 4764), tell us you want Premium, and we will send bank transfer details. After payment we send you an unlock code — enter it in the box above and unlimited generations switch on for this device. Paystack card payment is being set up and will appear here when it is ready.</p></details>
+      <details><summary>Will these captions guarantee sales?</summary><p>No tool can promise that, and you should be careful with any that does. A good caption helps people understand and act, but your photo, price, trust and reply speed matter just as much.</p></details>
+      <details><summary>Can I use a generated business name?</summary><p>Use it as a starting idea. First check nobody nearby is already trading with it, search it on social media, and confirm availability when registering your business name. We cannot guarantee a name is free or registrable.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="mark">CB</span>
+    <p><strong style="color:#fff">CaptionBona AI</strong> — captions and business name ideas for sellers. Template-based and honest about it. Premium support on WhatsApp: <a href="https://wa.me/2348024524764" target="_blank" rel="noopener">0802 452 4764</a>.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============================================================
+   OWNER CONFIG — edit these before launch
+   ============================================================ */
+const CONFIG = {
+  WHATSAPP_NUMBER: "2348024524764",          // 0802 452 4764 in international format
+  PREMIUM_PRICE_NGN: 1500,
+  PREMIUM_PRICE_USD: 5,
+  FREE_PER_DAY: 5,
+  // PLACEHOLDER: change this to your own secret code before launch.
+  // You give this code to a customer only AFTER they pay.
+  // Note: because this site is client-side, anyone who views the page
+  // source can see the code. Change it regularly, and treat it as a
+  // soft lock, not strong security. See README.
+  PREMIUM_UNLOCK_CODE: "CB-R0K64G9S",
+  // PLACEHOLDER: paste your Paystack PUBLIC key (pk_live_...) here when
+  // your Paystack account is ready, then wire the button. Never put a
+  // secret key (sk_...) in this file.
+  PAYSTACK_PUBLIC_KEY: "pk_test_REPLACE_ME",
+  PAYSTACK_ENABLED: false
+};
+
+/* ---------------- State / free limit ---------------- */
+const LS_USAGE = "captionbona_usage";
+const LS_PREMIUM = "captionbona_premium";
+
+function todayKey(){
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+}
+function getUsage(){
+  try{
+    const raw = JSON.parse(localStorage.getItem(LS_USAGE) || "{}");
+    if(raw.date !== todayKey()) return {date: todayKey(), count: 0};
+    return raw;
+  }catch(e){ return {date: todayKey(), count: 0}; }
+}
+function isPremium(){ return localStorage.getItem(LS_PREMIUM) === "1"; }
+function remaining(){
+  if(isPremium()) return Infinity;
+  return Math.max(0, CONFIG.FREE_PER_DAY - getUsage().count);
+}
+function recordGeneration(){
+  if(isPremium()) return;
+  const u = getUsage(); u.count += 1;
+  localStorage.setItem(LS_USAGE, JSON.stringify(u));
+}
+function renderCounters(){
+  const html = isPremium()
+    ? '<span class="pill">PREMIUM</span> Unlimited generations on this device'
+    : '<span class="pill">' + remaining() + ' free left today</span> of ' + CONFIG.FREE_PER_DAY + ' free generations';
+  ["counter-captions","counter-names"].forEach(id=>{
+    const el = document.getElementById(id);
+    el.innerHTML = html;
+    el.classList.toggle("premium", isPremium());
+  });
+}
+function limitNoticeHTML(){
+  return 'You have used your ' + CONFIG.FREE_PER_DAY + ' free generations for today. ' +
+    'Come back tomorrow, or get Premium (₦' + CONFIG.PREMIUM_PRICE_NGN.toLocaleString("en-NG") +
+    '/month) for unlimited: <a href="https://wa.me/' + CONFIG.WHATSAPP_NUMBER +
+    '?text=' + encodeURIComponent("Hello, I want CaptionBona AI Premium (₦1,500/month).") +
+    '" target="_blank" rel="noopener">chat on WhatsApp</a>.';
+}
+function checkLimit(noticeId){
+  const el = document.getElementById(noticeId);
+  if(remaining() > 0){ el.classList.remove("show"); el.innerHTML = ""; return true; }
+  el.innerHTML = limitNoticeHTML();
+  el.classList.add("show");
+  el.scrollIntoView({behavior:"smooth", block:"center"});
+  return false;
+}
+
+/* ---------------- Helpers ---------------- */
+const $ = id => document.getElementById(id);
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function cap(s){ return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+function clean(s){ return (s || "").trim().replace(/\s+/g, " "); }
+function hashtagWord(s){
+  return clean(s).replace(/[^a-zA-Z0-9 ]/g, "").split(" ")
+    .filter(Boolean).map(w => cap(w.toLowerCase())).join("");
+}
+function formatPrice(raw){
+  const s = clean(raw);
+  if(!s) return "";
+  const num = s.replace(/[₦,\s]/g, "");
+  if(/^\d+(\.\d+)?$/.test(num)){
+    return "₦" + Number(num).toLocaleString("en-NG");
+  }
+  return s;
+}
+let toastTimer;
+function toast(msg){
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=> t.classList.remove("show"), 2200);
+}
+async function copyText(text, btn){
+  try{
+    await navigator.clipboard.writeText(text);
+  }catch(e){
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    document.execCommand("copy"); ta.remove();
+  }
+  if(btn){
+    const old = btn.textContent;
+    btn.textContent = "Copied ✓"; btn.classList.add("copied");
+    setTimeout(()=>{ btn.textContent = old; btn.classList.remove("copied"); }, 1600);
+  }
+  toast("Copied. Paste it where you post.");
+}
+function escapeHTML(s){
+  return s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+/* ---------------- Tabs & chips ---------------- */
+function selectTab(which){
+  const caps = which === "captions";
+  $("tab-captions").setAttribute("aria-selected", caps);
+  $("tab-names").setAttribute("aria-selected", !caps);
+  $("panel-captions").classList.toggle("active", caps);
+  $("panel-names").classList.toggle("active", !caps);
+}
+$("tab-captions").addEventListener("click", ()=> selectTab("captions"));
+$("tab-names").addEventListener("click", ()=> selectTab("names"));
+
+const selection = { category: "fashion", tone: "friendly", platform: "whatsapp" };
+function wireChips(id, key){
+  $(id).addEventListener("click", e=>{
+    const btn = e.target.closest(".chip");
+    if(!btn) return;
+    $(id).querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === btn));
+    selection[key] = btn.dataset.value;
+  });
+}
+wireChips("category-chips", "category");
+wireChips("tone-chips", "tone");
+wireChips("platform-chips", "platform");
+
+/* ---------------- Caption templates ----------------
+   Placeholders: {product} {Product} {location} {priceLine} {cta}
+   priceLine is "" or "Price: ₦x." style text with its own spacing. */
+const CATEGORY_HOOKS = {
+  fashion: ["New arrival alert", "Fresh drop", "Your wardrobe called"],
+  food: ["Hot and fresh", "Taste the difference", "From our kitchen to you"],
+  beauty: ["Glow season is here", "Your skin will thank you", "Beauty restock"],
+  phones: ["Clean deal alert", "Upgrade season", "Sharp phone, sharp price"],
+  services: ["We are open for bookings", "Quality you can trust", "Let us handle it"],
+  general: ["New in stock", "Good news", "Just landed"]
+};
+const CATEGORY_TAGS = {
+  fashion: ["#FashionNigeria","#NaijaFashion","#ShopNaija","#AnkaraStyles","#OOTDNigeria","#SupportSmallBusiness"],
+  food: ["#NaijaFood","#FoodieNigeria","#SmallChops","#FoodVendor","#EatLocal","#SupportSmallBusiness"],
+  beauty: ["#BeautyNigeria","#GlowUp","#SkincareNigeria","#NaijaBeauty","#SelfCare","#SupportSmallBusiness"],
+  phones: ["#PhonesNigeria","#GadgetDeals","#TechNaija","#PhoneDeals","#UpgradeYourPhone","#SupportSmallBusiness"],
+  services: ["#ServicesNigeria","#SmallBusinessNigeria","#BookNow","#QualityService","#NaijaBusiness","#SupportSmallBusiness"],
+  general: ["#ShopNigeria","#NaijaBusiness","#SupportSmallBusiness","#BuyNaija","#SmallBusinessOwner","#ShopLocal"]
+};
+const PLATFORM_CTA = {
+  whatsapp: "Send us a message on WhatsApp to order yours.",
+  instagram: "DM us to order. Link in bio.",
+  tiktok: "Comment \"interested\" or send a DM to order.",
+  x: "DM to order. Serious buyers only, please."
+};
+const PLATFORM_TAGS = {
+  whatsapp: ["#WhatsAppBusiness"],
+  instagram: ["#InstaShop","#ShopOnInstagram"],
+  tiktok: ["#TikTokNigeria","#NaijaTikTok","#FYP"],
+  x: []
+};
+
+const TEMPLATES = {
+  friendly: [
+    "Hello my people! {Product} is available{locationLine}.{priceLine} {cta}",
+    "{hook}! We have {product} ready for you{locationLine}.{priceLine} Quality you will love, price you will smile at. {cta}",
+    "Good day everyone. Looking for {product}? We have got you covered{locationLine}.{priceLine} {cta}",
+    "My lovely customers, {product} just came in{locationLine} and it is as good as it looks.{priceLine} {cta}",
+    "Thank you for always supporting us. {Product} is in stock{locationLine}.{priceLine} {cta}",
+    "Quick one: {product} available now{locationLine}.{priceLine} First come, first served o. {cta}",
+    "We made this one with you in mind — {product}, ready now{locationLine}.{priceLine} {cta}"
+  ],
+  bold: [
+    "STOP SCROLLING. {Product} is here{locationLine} and stock will not wait for anybody.{priceLine} {cta}",
+    "SOLD OUT last time. {Product} is back{locationLine}.{priceLine} Do not hear \"finished\" again. {cta}",
+    "No long talk: {product}, available now{locationLine}.{priceLine} Serious buyers, {ctaLower}",
+    "This is the sign you were waiting for. Get {product} today{locationLine}.{priceLine} {cta}",
+    "Limited stock. {Product}{locationLine}.{priceLine} When it finishes, it finishes. {cta}",
+    "Why pay more elsewhere? {Product} here{locationLine}.{priceLine} Best value, no stories. {cta}",
+    "HOT DEAL: {product}{locationLine}.{priceLine} Grab yours before the price changes. {cta}"
+  ],
+  luxury: [
+    "Introducing {product} — crafted for those who notice quality{locationLine}.{priceLine} {cta}",
+    "Elegance, delivered. {Product} now available{locationLine}.{priceLine} {cta}",
+    "For the discerning customer: {product}, selected with care{locationLine}.{priceLine} {cta}",
+    "Quiet luxury, honest price. {Product}{locationLine}.{priceLine} {cta}",
+    "A touch of class for your everyday. {Product} is here{locationLine}.{priceLine} {cta}",
+    "Premium quality, beautifully finished. {Product}{locationLine}.{priceLine} {cta}",
+    "Because you deserve the finer things — {product}{locationLine}.{priceLine} {cta}"
+  ],
+  funny: [
+    "Your account balance said \"manage\", but {product} said \"come and get me\"{locationLine}.{priceLine} {cta}",
+    "Nobody: ... Me: still selling {product}{locationLine} like my life depends on it. Because it does.{priceLine} {cta}",
+    "Warning: buying {product} may cause sudden happiness and compliments from strangers{locationLine}.{priceLine} {cta}",
+    "I asked my village people for permission. They said sell {product}{locationLine}. So here we are.{priceLine} {cta}",
+    "This {product} is so good, even my ex would buy it{locationLine}.{priceLine} {cta}",
+    "POV: you finally stop \"I will come back\" and actually buy {product}{locationLine}.{priceLine} {cta}",
+    "No be juju, na quality. {Product} available{locationLine}.{priceLine} {cta}"
+  ]
+};
+
+function buildCaption(template, ctx){
+  let text = template
+    .replaceAll("{Product}", cap(ctx.product))
+    .replaceAll("{product}", ctx.product)
+    .replaceAll("{hook}", ctx.hook)
+    .replaceAll("{locationLine}", ctx.location ? " in " + ctx.location : "")
+    .replaceAll("{priceLine}", ctx.price ? " Price: " + ctx.price + "." : "")
+    .replaceAll("{cta}", ctx.cta)
+    .replaceAll("{ctaLower}", ctx.cta.charAt(0).toLowerCase() + ctx.cta.slice(1));
+  if(ctx.platform === "x" && text.length > 240){
+    text = text.slice(0, 237).trimEnd() + "…";
+  }
+  return text;
+}
+function buildHashtags(ctx){
+  const tags = [];
+  const push = t => { if(t && !tags.includes(t)) tags.push(t); };
+  shuffle(CATEGORY_TAGS[ctx.category]).slice(0, 4).forEach(push);
+  PLATFORM_TAGS[ctx.platform].forEach(push);
+  if(ctx.location) push("#" + hashtagWord(ctx.location));
+  const productTag = hashtagWord(ctx.product.split(" ").slice(0, 2).join(" "));
+  if(productTag.length > 3) push("#" + productTag);
+  const limit = ctx.platform === "x" ? 3 : ctx.platform === "whatsapp" ? 4 : 8;
+  return tags.slice(0, limit).join(" ");
+}
+
+function generateCaptions(){
+  const product = clean($("product").value);
+  if(!product){
+    toast("Type what you are selling first.");
+    $("product").focus();
+    return;
+  }
+  if(!checkLimit("limit-captions")) return;
+
+  const ctx = {
+    product: product,
+    location: clean($("location").value),
+    price: formatPrice($("price").value),
+    category: selection.category,
+    tone: selection.tone,
+    platform: selection.platform,
+    cta: PLATFORM_CTA[selection.platform],
+    hook: shuffle(CATEGORY_HOOKS[selection.category])[0]
+  };
+  const templates = shuffle(TEMPLATES[ctx.tone]).slice(0, 5);
+  const platformName = {whatsapp:"WhatsApp", instagram:"Instagram", tiktok:"TikTok", x:"X"}[ctx.platform];
+
+  $("caption-results").innerHTML = templates.map((tpl, i)=>{
+    const caption = buildCaption(tpl, ctx);
+    const tags = buildHashtags(ctx);
+    const full = tags ? caption + "\n\n" + tags : caption;
+    return '<article class="result">' +
+      '<div class="result-top"><span class="num">' + (i+1) + '</span>' +
+      '<span class="tag">' + platformName + ' · ' + escapeHTML(ctx.tone === "bold" ? "Bold sales" : cap(ctx.tone)) + '</span>' +
+      '<button class="copy" data-copy="' + escapeHTML(full) + '">Copy</button></div>' +
+      '<p>' + escapeHTML(caption) + '</p>' +
+      (tags ? '<p class="tags">' + escapeHTML(tags) + '</p>' : '') +
+      '</article>';
+  }).join("");
+
+  $("regen-captions").hidden = false;
+  recordGeneration();
+  renderCounters();
+  if(remaining() === 0 && !isPremium()){
+    const el = $("limit-captions");
+    el.innerHTML = limitNoticeHTML();
+    el.classList.add("show");
+  }
+}
+
+/* ---------------- Business names ---------------- */
+const NAME_PARTS = {
+  fashion:  { suffix: ["Styles","Fashion Hub","Closet","Threads","Wardrobe","Collection","Apparel","Looks"],
+              prefix: ["House of","The","Maison"] },
+  food:     { suffix: ["Kitchen","Foods","Bites","Chops","Delight","Taste","Catering","Pot"],
+              prefix: ["Mama","The","Aunty"] },
+  beauty:   { suffix: ["Beauty","Glow","Cosmetics","Essentials","Beauty Bar","Skin Co","Glam","Beauty Hub"],
+              prefix: ["House of","The","Glow by"] },
+  phones:   { suffix: ["Gadgets","Phones","Tech Hub","Mobile","Devices","Comms","Tech","Gadget Store"],
+              prefix: ["The",""] },
+  services: { suffix: ["Services","Solutions","Works","Studio","Hub","Care","Pro","Ventures"],
+              prefix: ["The",""] },
+  general:  { suffix: ["Store","Hub","Ventures","Mart","Emporium","Shop","Trading","Depot"],
+              prefix: ["The",""] }
+};
+const NAME_CONNECTORS = ["& Co","and Sons","Enterprises","Global","World","Plus","Prime","Royal","Classic","Express"];
+
+function generateNames(){
+  const keywordRaw = clean($("keyword").value);
+  if(!keywordRaw){
+    toast("Enter a keyword first — your name or a word you like.");
+    $("keyword").focus();
+    return;
+  }
+  if(!checkLimit("limit-names")) return;
+
+  const keyword = keywordRaw.split(" ").map(w => cap(w.toLowerCase())).join(" ");
+  const type = $("biz-type").value;
+  const parts = NAME_PARTS[type];
+  const candidates = new Set();
+
+  shuffle(parts.suffix).forEach(s => candidates.add(keyword + " " + s));
+  shuffle(parts.prefix).filter(Boolean).forEach(p => candidates.add(p + " " + keyword));
+  shuffle(NAME_CONNECTORS).forEach(c => candidates.add(keyword + " " + c));
+  candidates.add(keyword + "'s " + shuffle(parts.suffix)[0]);
+  candidates.add("Shop" + keyword.replace(/\s+/g, ""));
+  candidates.add(keyword.replace(/\s+/g, "") + "Hub");
+  candidates.add(keyword + " " + shuffle(parts.suffix)[0] + " " + shuffle(["Lagos","Nigeria","Africa",""])[0].trim());
+  candidates.add("By " + keyword);
+
+  const names = shuffle([...candidates].map(n => n.trim().replace(/\s+/g, " "))).slice(0, 10);
+  const typeLabel = $("biz-type").selectedOptions[0].textContent;
+
+  $("name-results").innerHTML = names.map((name, i)=>
+    '<article class="result name-result">' +
+    '<span class="num">' + (i+1) + '</span>' +
+    '<p>' + escapeHTML(name) + '</p>' +
+    '<button class="copy" data-copy="' + escapeHTML(name) + '">Copy</button>' +
+    '</article>'
+  ).join("") +
+  '<p class="hint">Ideas for: ' + escapeHTML(typeLabel) + '. Check availability on social media and at business-name registration before you commit.</p>';
+
+  $("regen-names").hidden = false;
+  recordGeneration();
+  renderCounters();
+  if(remaining() === 0 && !isPremium()){
+    const el = $("limit-names");
+    el.innerHTML = limitNoticeHTML();
+    el.classList.add("show");
+  }
+}
+
+/* ---------------- Events ---------------- */
+$("generate-captions").addEventListener("click", generateCaptions);
+$("regen-captions").addEventListener("click", generateCaptions);
+$("generate-names").addEventListener("click", generateNames);
+$("regen-names").addEventListener("click", generateNames);
+document.addEventListener("click", e=>{
+  const btn = e.target.closest("[data-copy]");
+  if(btn) copyText(btn.dataset.copy, btn);
+});
+$("product").addEventListener("keydown", e=>{ if(e.key === "Enter") generateCaptions(); });
+$("keyword").addEventListener("keydown", e=>{ if(e.key === "Enter") generateNames(); });
+
+/* ---------------- Premium ---------------- */
+$("whatsapp-pay").href = "https://wa.me/" + CONFIG.WHATSAPP_NUMBER + "?text=" +
+  encodeURIComponent("Hello, I want CaptionBona AI Premium (₦" +
+    CONFIG.PREMIUM_PRICE_NGN.toLocaleString("en-NG") + "/month). Please send payment details.");
+
+$("paystack-pay").addEventListener("click", ()=>{
+  if(!CONFIG.PAYSTACK_ENABLED){
+    toast("Paystack is not connected yet. Please pay on WhatsApp for now.");
+  }
+});
+
+function tryUnlock(){
+  const entered = clean($("unlock-code").value).toUpperCase();
+  const msg = $("unlock-msg");
+  if(!entered){
+    msg.textContent = "Enter the code the owner sent you after payment.";
+    msg.className = "unlock-msg bad";
+    return;
+  }
+  if(entered === CONFIG.PREMIUM_UNLOCK_CODE.toUpperCase()){
+    localStorage.setItem(LS_PREMIUM, "1");
+    msg.textContent = "Premium unlocked on this device. Unlimited generations — enjoy!";
+    msg.className = "unlock-msg ok";
+    $("unlock-code").value = "";
+    ["limit-captions","limit-names"].forEach(id=>{
+      $(id).classList.remove("show"); $(id).innerHTML = "";
+    });
+    renderCounters();
+    toast("Premium unlocked ✓");
+  }else{
+    msg.textContent = "That code is not correct. Check it and try again, or message us on WhatsApp.";
+    msg.className = "unlock-msg bad";
+  }
+}
+$("unlock-btn").addEventListener("click", tryUnlock);
+$("unlock-code").addEventListener("keydown", e=>{ if(e.key === "Enter") tryUnlock(); });
+
+renderCounters();
+</script>
+</body>
+</html>
