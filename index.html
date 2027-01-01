@@ -228,6 +228,17 @@
   .bottom-nav a,.bottom-nav button{border:0;background:none;color:#6B6480;text-decoration:none;font-weight:800;font-size:13px;padding:8px 10px;border-radius:14px;font-family:inherit;cursor:pointer}
   .bottom-nav .active{color:#6D28D9;background:#F5F0FF}
   @media(max-width:860px){.authbar .btn{padding:8px 10px;font-size:13px}.logo{font-size:17px}}
+
+  .fav{border:0;background:#F5F0FF;color:#6D28D9;font-weight:900;padding:8px 12px;border-radius:12px}
+  .fav.on{background:#EC4899;color:#fff}
+  .more-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .mini-card{background:#fff;border:2px solid #E9E2F7;border-radius:22px;box-shadow:0 10px 28px rgba(109,40,217,.12);padding:22px}
+  .mini-card h3{font-size:20px;margin-bottom:8px}.mini-card p{color:var(--muted)}
+  .saved-item{background:#fff;border:2px solid #E9E2F7;border-radius:18px;padding:16px;margin-bottom:12px;white-space:pre-wrap;word-break:break-word}
+  .saved-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .photo-preview{max-width:100%;border-radius:18px;margin-top:10px;display:none}
+  .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{background:#F5F0FF;border-radius:16px;padding:14px;text-align:center}.stat b{display:block;font-size:24px;color:#6D28D9}
+  @media(max-width:860px){.more-grid{grid-template-columns:1fr}.stat-grid{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -309,8 +320,24 @@
             <button type="button" class="chip" data-value="instagram" aria-pressed="false">Instagram</button>
             <button type="button" class="chip" data-value="tiktok" aria-pressed="false">TikTok</button>
             <button type="button" class="chip" data-value="x" aria-pressed="false">X</button>
+            <button type="button" class="chip" data-value="status" aria-pressed="false">WhatsApp Status</button>
           </div>
 
+          <label>Language</label>
+          <div class="chips" id="language-chips" role="group" aria-label="Language">
+            <button type="button" class="chip" data-value="english" aria-pressed="true">English</button>
+            <button type="button" class="chip" data-value="pidgin" aria-pressed="false">Pidgin</button>
+            <button type="button" class="chip" data-value="hausa" aria-pressed="false">Hausa</button>
+            <button type="button" class="chip" data-value="yoruba" aria-pressed="false">Yoruba</button>
+            <button type="button" class="chip" data-value="igbo" aria-pressed="false">Igbo</button>
+          </div>
+          <label for="photo">Photo caption helper <span class="optional">(photo stays on your phone, not uploaded)</span></label>
+          <input type="file" id="photo" accept="image/*">
+          <img id="photo-preview" class="photo-preview" alt="Your selected product photo preview">
+          <label for="photo-detail">What is in the photo? <span class="optional">(colour, size, style)</span></label>
+          <input type="text" id="photo-detail" placeholder="e.g. red colour, size 42, neat finishing" maxlength="90">
+          <label for="occasion">Best for <span class="optional">(optional)</span></label>
+          <input type="text" id="occasion" placeholder="e.g. owambe, office, school, gift" maxlength="60">
           <button class="btn btn-green generate" id="generate-captions">Generate 5 captions</button>
           <div class="counter" id="counter-captions"></div>
           <div class="notice" id="limit-captions"></div>
@@ -349,6 +376,10 @@
             <option value="general" selected>General shop / store</option>
           </select>
 
+          <label for="name-check">Check a name manually</label>
+          <input type="text" id="name-check" placeholder="Type the exact business name" maxlength="60">
+          <button type="button" class="btn" id="check-name" style="width:100%;margin-top:10px">Check name on Google / Instagram / X / domain</button>
+          <div id="name-check-results" class="hint"></div>
           <button class="btn btn-green generate" id="generate-names">Generate 10 names</button>
           <div class="counter" id="counter-names"></div>
           <div class="notice" id="limit-names"></div>
@@ -368,7 +399,16 @@
     </div>
   </div>
 
-  <section class="block" id="how">
+  <section class="block" id="saved"><div class="wrap">
+<h2>Saved &amp; history</h2><p class="lead">Your generated captions and names are saved on this device. Tap ♥ to favourite the best ones.</p>
+<div class="chips"><button class="chip" data-saved-filter="all" aria-pressed="true">All</button><button class="chip" data-saved-filter="fav" aria-pressed="false">♥ Favourites</button><button class="chip" data-saved-filter="captions" aria-pressed="false">Captions</button><button class="chip" data-saved-filter="names" aria-pressed="false">Names</button><button class="chip" id="clear-history">Clear history</button></div>
+<div id="saved-list" style="margin-top:18px"></div></div></section>
+<section class="block" id="more"><div class="wrap"><h2>More for sellers</h2><div class="more-grid">
+<div class="mini-card"><h3>Refer a seller</h3><p>Share your referral link. Rewards are confirmed manually by the owner — no fake automatic reward.</p><p><b id="referral-code"></b></p><button class="btn btn-green" id="copy-referral">Copy referral link</button> <a class="btn btn-yellow" id="share-referral" target="_blank" rel="noopener">Share on WhatsApp</a><p class="hint" id="referral-note"></p></div>
+<div class="mini-card"><h3>Your analytics</h3><p>Counts from this device only.</p><div class="stat-grid" id="analytics"></div></div>
+<div class="mini-card"><h3>WhatsApp Vendor Pack</h3><p>50 captions, broadcast messages, follow-up scripts, price list and order tracker from Thirdbona Digital.</p><a class="btn btn-yellow" id="digital-pack-link" href="https://thirdbona-digital.vercel.app" target="_blank" rel="noopener">See Digital pack</a></div>
+</div></div></section>
+<section class="block" id="how">
     <div class="wrap">
       <h2>How it works</h2>
       <p class="lead">No long process. Three steps and your post is ready.</p>
@@ -583,7 +623,7 @@ function selectTab(which){
 $("tab-captions").addEventListener("click", ()=> selectTab("captions"));
 $("tab-names").addEventListener("click", ()=> selectTab("names"));
 
-const selection = { category: "fashion", tone: "friendly", platform: "whatsapp" };
+const selection = { category: "fashion", tone: "friendly", platform: "whatsapp", language: "english" };
 function wireChips(id, key){
   $(id).addEventListener("click", e=>{
     const btn = e.target.closest(".chip");
@@ -595,6 +635,7 @@ function wireChips(id, key){
 wireChips("category-chips", "category");
 wireChips("tone-chips", "tone");
 wireChips("platform-chips", "platform");
+wireChips("language-chips", "language");
 
 /* ---------------- Caption templates ----------------
    Placeholders: {product} {Product} {location} {priceLine} {cta}
@@ -619,13 +660,15 @@ const PLATFORM_CTA = {
   whatsapp: "Send us a message on WhatsApp to order yours.",
   instagram: "DM us to order. Link in bio.",
   tiktok: "Comment \"interested\" or send a DM to order.",
-  x: "DM to order. Serious buyers only, please."
+  x: "DM to order. Serious buyers only, please.",
+  status: "Reply to this Status to order."
 };
 const PLATFORM_TAGS = {
   whatsapp: ["#WhatsAppBusiness"],
   instagram: ["#InstaShop","#ShopOnInstagram"],
   tiktok: ["#TikTokNigeria","#NaijaTikTok","#FYP"],
-  x: []
+  x: [],
+  status: ["#WhatsAppStatus"]
 };
 
 const TEMPLATES = {
@@ -667,6 +710,13 @@ const TEMPLATES = {
   ]
 };
 
+const LANG_TEMPLATES={
+pidgin:["My people, {product} don land{locationLine}.{priceLine} No dull yourself, {ctaLower}","See as {product} fine reach{locationLine}.{priceLine} Quality sure, price friendly. {cta}","Na {product} be this o{locationLine}.{priceLine} First come, first collect. {cta}","If you need {product}, we dey here{locationLine}.{priceLine} {cta}","Fresh {product} available now{locationLine}.{priceLine} Make you no hear say e don finish. {cta}"],
+hausa:["Assalamu alaikum! {Product} na nan{locationLine}.{priceLine} {cta}","Sabon kaya ya iso: {product}{locationLine}.{priceLine} Inganci mai kyau, farashi mai sauki. {cta}","Kuna neman {product}? Muna da shi{locationLine}.{priceLine} {cta}","{Product} yana samuwa yanzu{locationLine}.{priceLine} Yi oda da wuri. {cta}","Godiya da goyon bayanku. {Product} ya dawo{locationLine}.{priceLine} {cta}"],
+yoruba:["E ku ojo! {Product} ti de{locationLine}.{priceLine} {cta}","E wo {product} yii, o dara pupo{locationLine}.{priceLine} Didara to daju, owo to rorun. {cta}","Se e n wa {product}? A ni i{locationLine}.{priceLine} {cta}","{Product} wa ni isale bayi{locationLine}.{priceLine} E tete pa a se. {cta}","A dupe fun atileyin yin. {Product} ti pada wa{locationLine}.{priceLine} {cta}"],
+igbo:["Ndewo ndi m! {Product} abiala{locationLine}.{priceLine} {cta}","Lee {product} a, o mara mma nke ukwuu{locationLine}.{priceLine} Ogo di mma, onu ahia di nma. {cta}","I na-acho {product}? Anyi nwere ya{locationLine}.{priceLine} {cta}","{Product} di ugbu a{locationLine}.{priceLine} Nyere iwu gi ngwa ngwa. {cta}","Daalu maka nkwado unu. {Product} aloghachila{locationLine}.{priceLine} {cta}"]
+};
+const LANG_CTA={pidgin:"Send WhatsApp message make you order.",hausa:"Aika mana sako a WhatsApp domin oda.",yoruba:"Fi ifiranse WhatsApp ranse lati pa a se.",igbo:"Zitere anyi ozi WhatsApp iji nye iwu."};
 function buildCaption(template, ctx){
   let text = template
     .replaceAll("{Product}", cap(ctx.product))
@@ -676,6 +726,9 @@ function buildCaption(template, ctx){
     .replaceAll("{priceLine}", ctx.price ? " Price: " + ctx.price + "." : "")
     .replaceAll("{cta}", ctx.cta)
     .replaceAll("{ctaLower}", ctx.cta.charAt(0).toLowerCase() + ctx.cta.slice(1));
+  if(ctx.detail) text += " " + cap(ctx.detail) + ".";
+  if(ctx.occasion) text += " Perfect for " + ctx.occasion + ".";
+  if(ctx.platform === "status" && text.length > 220){ text = text.slice(0,217).trimEnd() + "…"; }
   if(ctx.platform === "x" && text.length > 240){
     text = text.slice(0, 237).trimEnd() + "…";
   }
@@ -689,7 +742,7 @@ function buildHashtags(ctx){
   if(ctx.location) push("#" + hashtagWord(ctx.location));
   const productTag = hashtagWord(ctx.product.split(" ").slice(0, 2).join(" "));
   if(productTag.length > 3) push("#" + productTag);
-  const limit = ctx.platform === "x" ? 3 : ctx.platform === "whatsapp" ? 4 : 8;
+  const limit = ctx.platform === "x" ? 3 : ctx.platform === "status" ? 2 : ctx.platform === "whatsapp" ? 4 : 8;
   return tags.slice(0, limit).join(" ");
 }
 
@@ -709,25 +762,27 @@ function generateCaptions(){
     category: selection.category,
     tone: selection.tone,
     platform: selection.platform,
-    cta: PLATFORM_CTA[selection.platform],
+    cta: selection.language!=="english" && selection.platform==="whatsapp" ? LANG_CTA[selection.language] : PLATFORM_CTA[selection.platform],
+    language: selection.language, detail: clean($("photo-detail").value), occasion: clean($("occasion").value),
     hook: shuffle(CATEGORY_HOOKS[selection.category])[0]
   };
-  const templates = shuffle(TEMPLATES[ctx.tone]).slice(0, 5);
-  const platformName = {whatsapp:"WhatsApp", instagram:"Instagram", tiktok:"TikTok", x:"X"}[ctx.platform];
+  const templates = shuffle(ctx.language==="english" ? TEMPLATES[ctx.tone] : LANG_TEMPLATES[ctx.language]).slice(0, 5);
+  const platformName = {whatsapp:"WhatsApp", instagram:"Instagram", tiktok:"TikTok", x:"X", status:"WhatsApp Status"}[ctx.platform]; const generated=[];
 
   $("caption-results").innerHTML = templates.map((tpl, i)=>{
     const caption = buildCaption(tpl, ctx);
     const tags = buildHashtags(ctx);
-    const full = tags ? caption + "\n\n" + tags : caption;
+    const full = tags ? caption + "\n\n" + tags : caption; generated.push(full);
     return '<article class="result">' +
       '<div class="result-top"><span class="num">' + (i+1) + '</span>' +
       '<span class="tag">' + platformName + ' · ' + escapeHTML(ctx.tone === "bold" ? "Bold sales" : cap(ctx.tone)) + '</span>' +
-      '<button class="copy" data-copy="' + escapeHTML(full) + '">Copy</button></div>' +
+      '<button class="fav" data-fav="' + escapeHTML(full) + '">♥</button><button class="copy" data-copy="' + escapeHTML(full) + '">Copy</button></div>' +
       '<p>' + escapeHTML(caption) + '</p>' +
       (tags ? '<p class="tags">' + escapeHTML(tags) + '</p>' : '') +
       '</article>';
   }).join("");
 
+  saveHistory("captions",generated); track("captions"); track("lang_"+ctx.language); track("platform_"+ctx.platform);
   $("regen-captions").hidden = false;
   recordGeneration("captions");
   renderCounters();
@@ -785,11 +840,12 @@ function generateNames(){
     '<article class="result name-result">' +
     '<span class="num">' + (i+1) + '</span>' +
     '<p>' + escapeHTML(name) + '</p>' +
-    '<button class="copy" data-copy="' + escapeHTML(name) + '">Copy</button>' +
+    '<button class="fav" data-fav="' + escapeHTML(name) + '">♥</button><button class="copy" data-copy="' + escapeHTML(name) + '">Copy</button>' +
     '</article>'
   ).join("") +
   '<p class="hint">Ideas for: ' + escapeHTML(typeLabel) + '. Check availability on social media and at business-name registration before you commit.</p>';
 
+  saveHistory("names",names); track("names");
   $("regen-names").hidden = false;
   recordGeneration("names");
   renderCounters();
@@ -807,11 +863,29 @@ $("generate-names").addEventListener("click", generateNames);
 $("regen-names").addEventListener("click", generateNames);
 document.addEventListener("click", e=>{
   const btn = e.target.closest("[data-copy]");
-  if(btn) copyText(btn.dataset.copy, btn);
+  if(btn){track("copies");copyText(btn.dataset.copy, btn);}
+  const fav=e.target.closest("[data-fav]"); if(fav){toggleFav(fav.dataset.fav);fav.classList.toggle("on");}
 });
 $("product").addEventListener("keydown", e=>{ if(e.key === "Enter") generateCaptions(); });
 $("keyword").addEventListener("keydown", e=>{ if(e.key === "Enter") generateNames(); });
 
+
+/* History, favourites, referral, analytics, name check, photo */
+const LS_HISTORY="captionbona_history",LS_FAV="captionbona_favourites",LS_STATS="captionbona_stats",LS_REF="captionbona_referral";
+let savedFilter="all";
+function loadJSON(k,d){try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(d))}catch(e){return d}}
+function track(k){let st=loadJSON(LS_STATS,{});st[k]=(st[k]||0)+1;localStorage.setItem(LS_STATS,JSON.stringify(st));renderAnalytics()}
+function saveHistory(kind,items){let h=loadJSON(LS_HISTORY,[]);items.forEach(text=>h.unshift({kind,text,at:Date.now()}));localStorage.setItem(LS_HISTORY,JSON.stringify(h.slice(0,100)));renderSaved()}
+function toggleFav(text){let f=loadJSON(LS_FAV,[]);let i=f.indexOf(text);if(i>=0)f.splice(i,1);else{f.unshift(text);track("favourites")}localStorage.setItem(LS_FAV,JSON.stringify(f.slice(0,100)));renderSaved();toast(i>=0?"Removed from favourites":"Saved to favourites ♥")}
+function renderSaved(){let h=loadJSON(LS_HISTORY,[]),f=loadJSON(LS_FAV,[]);let items=savedFilter==="fav"?f.map(text=>({kind:"favourite",text})):h.filter(x=>savedFilter==="all"||x.kind===savedFilter);$("saved-list").innerHTML=items.length?items.slice(0,30).map(x=>'<div class="saved-item"><span class="status-pill">'+escapeHTML(x.kind)+'</span>\n'+escapeHTML(x.text)+'<div class="saved-actions"><button class="copy" data-copy="'+escapeHTML(x.text)+'">Copy</button><button class="fav '+(f.includes(x.text)?"on":"")+'" data-fav="'+escapeHTML(x.text)+'">♥ Favourite</button></div></div>').join(""):'<div class="empty"><strong>No saved items yet</strong>Generate captions or names and they will appear here.</div>'}
+document.querySelectorAll("[data-saved-filter]").forEach(b=>b.onclick=()=>{savedFilter=b.dataset.savedFilter;document.querySelectorAll("[data-saved-filter]").forEach(x=>x.setAttribute("aria-pressed",x===b));renderSaved()});
+$("clear-history").onclick=()=>{if(confirm("Clear caption/name history on this device? Favourites stay.")){localStorage.removeItem(LS_HISTORY);renderSaved()}};
+function renderAnalytics(){let st=loadJSON(LS_STATS,{});let rows=[["Captions",st.captions||0],["Names",st.names||0],["Copies",st.copies||0],["Favourites",loadJSON(LS_FAV,[]).length]];$("analytics").innerHTML=rows.map(r=>'<div class="stat"><b>'+r[1]+'</b>'+r[0]+'</div>').join("")}
+function referralCode(){let r=localStorage.getItem(LS_REF);if(!r){r="CB-"+Math.random().toString(36).slice(2,8).toUpperCase();localStorage.setItem(LS_REF,r)}return r}
+(function(){let code=referralCode(),link=location.origin+location.pathname+"?ref="+code;$("referral-code").textContent="Your code: "+code;$("copy-referral").onclick=()=>copyText(link,$("copy-referral"));$("share-referral").href="https://wa.me/?text="+encodeURIComponent("Try CaptionBona AI for captions and business names: "+link);let incoming=new URLSearchParams(location.search).get("ref");if(incoming&&incoming!==code){localStorage.setItem("captionbona_referred_by",incoming);$("referral-note").textContent="You came through referral "+incoming+". Tell the owner on WhatsApp when you buy Premium.";track("referral_visits")}})();
+$("photo").addEventListener("change",e=>{let file=e.target.files[0];if(!file)return;let img=$("photo-preview");img.src=URL.createObjectURL(file);img.style.display="block";toast("Photo preview only — describe it in the box below. It is not uploaded.")});
+$("check-name").onclick=()=>{let name=clean($("name-check").value||$("keyword").value);if(!name)return toast("Type the business name first.");let q=encodeURIComponent('"'+name+'"'),u=encodeURIComponent(name.replace(/[^a-z0-9]/gi,"").toLowerCase());track("name_checks");$("name-check-results").innerHTML='Manual check links (not a guarantee):<br><a target="_blank" rel="noopener" href="https://www.google.com/search?q='+q+'">Google</a> · <a target="_blank" rel="noopener" href="https://www.instagram.com/explore/search/keyword/?q='+encodeURIComponent(name)+'">Instagram</a> · <a target="_blank" rel="noopener" href="https://x.com/search?q='+q+'">X</a> · <a target="_blank" rel="noopener" href="https://porkbun.com/checkout/search?q='+u+'">Domain</a> · <a target="_blank" rel="noopener" href="https://pre.cac.gov.ng/">CAC registration</a>'};
+renderSaved();renderAnalytics();
 /* ---------------- Premium ---------------- */
 $("whatsapp-pay").href = "https://wa.me/" + CONFIG.WHATSAPP_NUMBER + "?text=" +
   encodeURIComponent("Hello, I want CaptionBona AI Premium (₦" +
@@ -855,7 +929,7 @@ $("authSubmit").onclick=async()=>{let em=$("authEmail").value.trim(),pw=$("authP
  $("authModal").classList.remove("open");await refreshAccount();toast("Welcome to CaptionBona ✓")};
 async function loadSettings(){let{data}=await sb.from("cb_settings").select("*").eq("id",1).maybeSingle();if(!data)return;CONFIG.PREMIUM_PRICE_NGN=data.premium_price_ngn;CONFIG.PREMIUM_PRICE_USD=data.premium_price_usd;CONFIG.FREE_PER_DAY=data.free_per_day;CONFIG.FREE_CAPTIONS_PER_DAY=data.free_captions_per_day??data.free_per_day;CONFIG.FREE_NAMES_PER_DAY=data.free_names_per_day??data.free_per_day;CONFIG.PREMIUM_CAPTIONS_PER_DAY=data.premium_captions_per_day??0;CONFIG.PREMIUM_NAMES_PER_DAY=data.premium_names_per_day??0;
  document.querySelectorAll("[data-price-ngn]").forEach(e=>e.textContent="₦"+Number(data.premium_price_ngn).toLocaleString("en-NG"));document.querySelectorAll("[data-price-usd]").forEach(e=>e.textContent="$"+data.premium_price_usd);document.querySelectorAll("[data-free-limit]").forEach(e=>e.textContent=CONFIG.FREE_CAPTIONS_PER_DAY);
- $("whatsapp-pay").href="https://wa.me/"+CONFIG.WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hello, I want CaptionBona AI Premium (₦"+Number(data.premium_price_ngn).toLocaleString("en-NG")+"/month). Please send payment details.");renderCounters()}
+ $("whatsapp-pay").href="https://wa.me/"+CONFIG.WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hello, I want CaptionBona AI Premium (₦"+Number(data.premium_price_ngn).toLocaleString("en-NG")+"/month). Please send payment details.");if(data.digital_pack_url)$("digital-pack-link").href=data.digital_pack_url;if(data.paystack_public_key)$("paystack-pay").textContent="Paystack setup saved — backend verification pending";renderCounters()}
 async function refreshAccount(){await loadSettings();let{data}=await sb.auth.getSession();currentUser=data.session?.user||null;serverPremiumUntil=null;
  if(!currentUser){$("authbar").innerHTML='<button class="btn" id="loginBtn">Log in</button><button class="btn btn-yellow" id="signupBtn">Sign up</button>';$("loginBtn").onclick=()=>openAuth("login");$("signupBtn").onclick=()=>openAuth("signup");$("account").classList.add("hidden");renderCounters();return}
  await sb.from("cb_profiles").upsert({id:currentUser.id,email:currentUser.email,full_name:currentUser.user_metadata?.full_name||"",last_seen_at:new Date().toISOString()},{onConflict:"id"});
@@ -874,10 +948,12 @@ async function loadAgent(){let[{data:users},{data:codes},{data:set}]=await Promi
  <p><button class="btn btn-green" onclick="generateCodes()">Generate code</button></p><div id="newCodes"></div>
  <h4>Edit prices + daily limits</h4><p class="small">For Premium limits, put 0 for unlimited.</p><div class="row"><div><label>Premium ₦/month</label><input id="setNgn" type="number" min="0" value="${set?.premium_price_ngn??1500}"></div><div><label>Premium $/month</label><input id="setUsd" type="number" min="0" value="${set?.premium_price_usd??5}"></div></div><div class="row"><div><label>Free captions/day</label><input id="setFreeCaptions" type="number" min="0" value="${set?.free_captions_per_day??set?.free_per_day??5}"></div><div><label>Free names/day</label><input id="setFreeNames" type="number" min="0" value="${set?.free_names_per_day??set?.free_per_day??5}"></div></div><div class="row"><div><label>Premium captions/day (0=unlimited)</label><input id="setPremiumCaptions" type="number" min="0" value="${set?.premium_captions_per_day??0}"></div><div><label>Premium names/day (0=unlimited)</label><input id="setPremiumNames" type="number" min="0" value="${set?.premium_names_per_day??0}"></div></div><p><button class="btn btn-yellow" onclick="saveSettings()">Save prices + limits</button></p>
  <h4>Unlock codes</h4>${(codes||[]).map(c=>`<div class="item"><span class="code">${esc(c.code)}</span> <span class="status-pill">${esc(c.status)}</span><br>${c.duration_days} days · ${esc(c.note||"")} ${c.redeemed_email?"· used by "+esc(c.redeemed_email):""}<br><span class="small">${new Date(c.created_at).toLocaleString()}</span><div class="row" style="margin-top:8px"><button class="btn" onclick="copyText('${esc(c.code)}',this)">Copy code</button>${c.status==="unused"?`<button class="btn" onclick="revokeCode('${c.id}')">Revoke</button>`:""}</div></div>`).join("")||"<p>No codes yet.</p>"}
+ <h4>Paystack + AI setup (placeholders)</h4><p class="small">Not connected yet. Save public settings only — never paste secret keys here. Paystack checkout and real AI need backend verification first.</p><div class="row"><div><label>Paystack public key</label><input id="setPaystackKey" placeholder="pk_live_... or pk_test_..." value="${esc(set?.paystack_public_key||localStorage.getItem('cb_paystack_public_key')||'')}"></div><div><label>AI provider / model</label><input id="setAiModel" placeholder="e.g. provider / model name" value="${esc(set?.ai_model||localStorage.getItem('cb_ai_model')||'')}"></div></div><div class="row"><div><label>Referral reward days (manual)</label><input id="setReferralDays" type="number" min="0" value="${set?.referral_reward_days??localStorage.getItem('cb_referral_days')??0}"></div><div><label>Digital pack link</label><input id="setDigitalUrl" value="${esc(set?.digital_pack_url||localStorage.getItem('cb_digital_url')||'https://thirdbona-digital.vercel.app')}"></div></div><p><button class="btn" onclick="savePlaceholders()">Save setup placeholders</button></p><p class="small">This device analytics: ${esc(localStorage.getItem('captionbona_stats')||'{}')}</p>
  <h4>Users</h4>${(users||[]).map(u=>`<div class="item"><b>${esc(u.full_name||"No name")}</b><br>${esc(u.email)}<br><span class="status-pill">${u.premium_until&&new Date(u.premium_until)>new Date()?"Premium":"Free"}</span> ${u.premium_until?"until "+new Date(u.premium_until).toLocaleDateString("en-NG"):""}<div class="row" style="margin-top:8px"><button class="btn" onclick="agentPremium('${u.id}',30)">Give 30 days</button><button class="btn" onclick="agentPremium('${u.id}',0)">Remove Premium</button></div></div>`).join("")||"<p>No users yet.</p>"}</div>`}
 window.generateCodes=async()=>{let qty=Math.min(20,Math.max(1,+$("codeQty").value||1)),days=+$("codeDays").value,note=$("codeNote").value.trim(),rows=Array.from({length:qty},()=>({code:makeCode(),duration_days:days,note}));let{data,error}=await sb.from("cb_codes").insert(rows).select("*");if(error)return alert(error.message);
  $("newCodes").innerHTML=data.map(c=>`<div class="item"><span class="code">${esc(c.code)}</span><br>${c.duration_days} days Premium<div class="row" style="margin-top:8px"><button class="btn btn-yellow" onclick="copyText('${esc(c.code)}',this)">Copy code</button><a class="btn btn-green" target="_blank" href="https://wa.me/?text=${encodeURIComponent("Your CaptionBona AI Premium unlock code is "+c.code+". Log in at https://captionbona-ai.vercel.app, enter the code under Premium, and unlimited generations will start.")}">Send on WhatsApp</a></div></div>`).join("");setTimeout(loadAgent,1200)};
 window.revokeCode=async id=>{if(!confirm("Revoke this unused code?"))return;let{error}=await sb.from("cb_codes").update({status:"revoked"}).eq("id",id).eq("status","unused");alert(error?error.message:"Code revoked");loadAgent()};
+window.savePlaceholders=async()=>{let vals={paystack_public_key:$("setPaystackKey").value.trim(),ai_model:$("setAiModel").value.trim(),referral_reward_days:+$("setReferralDays").value||0,digital_pack_url:$("setDigitalUrl").value.trim()};localStorage.setItem('cb_paystack_public_key',vals.paystack_public_key);localStorage.setItem('cb_ai_model',vals.ai_model);localStorage.setItem('cb_referral_days',vals.referral_reward_days);localStorage.setItem('cb_digital_url',vals.digital_pack_url);if(vals.digital_pack_url)$("digital-pack-link").href=vals.digital_pack_url;let{error}=await sb.from("cb_settings").update(vals).eq("id",1);alert(error?"Saved on this device. Run updated SQL on laptop to save for all users.":"Setup placeholders saved. Paystack/AI still need backend connection before use.")};
 window.saveSettings=async()=>{let vals={premium_price_ngn:+$("setNgn").value,premium_price_usd:+$("setUsd").value,free_captions_per_day:+$("setFreeCaptions").value,free_names_per_day:+$("setFreeNames").value,premium_captions_per_day:+$("setPremiumCaptions").value,premium_names_per_day:+$("setPremiumNames").value};if(Object.values(vals).some(v=>!Number.isFinite(v)||v<0))return alert("Enter numbers 0 or more.");let{error}=await sb.from("cb_settings").update({...vals,free_per_day:vals.free_captions_per_day,updated_at:new Date().toISOString()}).eq("id",1);alert(error?error.message:"Prices + limits saved");refreshAccount()};
 window.agentPremium=async(id,days)=>{let{error}=await sb.rpc("cb_agent_set_premium",{p_user:id,p_days:days});alert(error?error.message:(days?"Premium added":"Premium removed"));loadAgent()};
 sb.auth.onAuthStateChange(()=>setTimeout(refreshAccount,50));refreshAccount();

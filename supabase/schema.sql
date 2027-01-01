@@ -55,3 +55,9 @@ alter table public.cb_settings add column if not exists free_captions_per_day in
 alter table public.cb_settings add column if not exists free_names_per_day int not null default 5;
 alter table public.cb_settings add column if not exists premium_captions_per_day int not null default 0;
 alter table public.cb_settings add column if not exists premium_names_per_day int not null default 0;
+alter table public.cb_settings add column if not exists paystack_public_key text;
+alter table public.cb_settings add column if not exists paystack_enabled boolean not null default false;
+alter table public.cb_settings add column if not exists ai_provider text;
+alter table public.cb_settings add column if not exists ai_model text;
+alter table public.cb_settings add column if not exists referral_reward_days int not null default 0;
+alter table public.cb_settings add column if not exists digital_pack_url text default 'https://thirdbona-digital.vercel.app';
