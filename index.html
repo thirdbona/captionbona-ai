@@ -241,6 +241,7 @@
   .photo-preview{max-width:100%;border-radius:18px;margin-top:10px;display:none}
   .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{background:#F5F0FF;border-radius:16px;padding:14px;text-align:center}.stat b{display:block;font-size:24px;color:#6D28D9}
   @media(max-width:860px){.more-grid{grid-template-columns:1fr}.stat-grid{grid-template-columns:repeat(2,1fr)}}
+.menu-btn{border:2px solid #E9E2F7;background:#fff;color:#6D28D9;border-radius:12px;width:44px;height:44px;font-size:22px;font-weight:900;cursor:pointer}.side-menu{position:fixed;top:0;right:0;bottom:0;width:min(320px,86vw);background:#fff;z-index:80;box-shadow:-16px 0 40px rgba(46,16,101,.25);padding:20px;transform:translateX(105%);transition:transform .25s}.side-menu.open{transform:none}.side-menu a,.side-menu button{display:block;width:100%;text-align:left;padding:14px;margin:8px 0;border-radius:14px;background:#F5F0FF;color:#2E1065;text-decoration:none;font-weight:800;border:0;font:inherit;cursor:pointer}.side-menu .menu-install{background:#6D28D9;color:#fff}.menu-overlay{position:fixed;inset:0;background:rgba(46,16,101,.45);z-index:79}.menu-head{display:flex;justify-content:space-between;align-items:center}
 </style>
 </head>
 <body>
@@ -255,18 +256,18 @@
       <a href="#tool">Generator</a>
       <a href="#how">How it works</a>
       <a href="#premium">Premium</a>
-      <span class="authbar" id="authbar"><button class="btn" id="loginBtn">Log in</button><button class="btn btn-yellow" id="signupBtn">Sign up</button></span>
+      <span class="authbar" id="authbar"><button class="btn" id="loginBtn">Log in</button><button class="btn btn-yellow" id="signupBtn">Sign up</button></span><button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
     </nav>
   </div>
 </header>
 
+<div class="menu-overlay" id="menuOverlay" hidden></div><aside class="side-menu" id="sideMenu" aria-label="Menu"><div class="menu-head"><b>Menu</b><button id="menuClose" aria-label="Close menu" style="width:auto">✕</button></div><a href="#tool">Generator</a><a href="#how">How it works</a><a href="#premium">Premium</a><a href="#account">My account</a><button class="menu-install" data-install>⬇ Install app</button></aside>
 <main id="top">
   <div class="wrap hero">
     <span class="kicker">For WhatsApp, Instagram, TikTok &amp; X sellers</span>
     <h1>Captions that <span class="hl">sell.</span><br>Names that stick.</h1>
     <p class="lead">Type what you sell, pick your style, and get 5 ready-to-post captions with hashtags — or 10 business name ideas. Copy, paste, post. No sign-up to start.</p>
     <a class="btn btn-green" href="#tool">Generate my caption</a>
-    <button class="btn btn-yellow" data-install>⬇ Install app</button>
     <a class="btn" href="#premium">See Premium — <span data-price-ngn>₦1,500</span>/month</a>
     <div class="hero-points">
       <span><span data-free-limit>5</span> free generations every day</span>
@@ -960,6 +961,7 @@ window.saveSettings=async()=>{let vals={premium_price_ngn:+$("setNgn").value,pre
 window.agentPremium=async(id,days)=>{let{error}=await sb.rpc("cb_agent_set_premium",{p_user:id,p_days:days});alert(error?error.message:(days?"Premium added":"Premium removed"));loadAgent()};
 sb.auth.onAuthStateChange(()=>setTimeout(refreshAccount,50));refreshAccount();
 
+const menuBtn=document.getElementById('menuBtn'),sideMenu=document.getElementById('sideMenu'),menuOverlay=document.getElementById('menuOverlay');function setMenu(o){sideMenu.classList.toggle('open',o);menuOverlay.hidden=!o;menuBtn.setAttribute('aria-expanded',o)}menuBtn.onclick=()=>setMenu(true);document.getElementById('menuClose').onclick=()=>setMenu(false);menuOverlay.onclick=()=>setMenu(false);sideMenu.querySelectorAll('a').forEach(a=>a.onclick=()=>setMenu(false));
 /* Install app (PWA) */
 let deferredInstall=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;document.querySelectorAll('[data-install]').forEach(b=>b.hidden=false)});
