@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CaptionBona AI — Caption &amp; Business Name Generator for Sellers</title>
 <meta name="description" content="Generate ready-to-post captions for WhatsApp, Instagram, TikTok and X, plus business name ideas. Built for Nigerian sellers. Free daily generations. Template-based, works instantly in your browser.">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#6D28D9">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://captionbona-ai.vercel.app/">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -176,6 +176,58 @@
     .tab{font-size:14px;padding:14px 6px}
     .unlock-row{flex-direction:column}
   }
+
+  /* Shops look — approved preview */
+  :root{--cream:#F5F0FF;--paper:#FFFFFF;--ink:#1F1633;--yellow:#EC4899;--green:#6D28D9;--green-dark:#5B21B6;--muted:#6B6480;--border:2px solid #E9E2F7;--shadow:0 10px 28px rgba(109,40,217,.12)}
+  body{background:#F5F0FF;padding-bottom:86px}
+  header{background:#fff;color:var(--ink);box-shadow:0 2px 18px rgba(109,40,217,.10)}
+  .logo{color:#6D28D9}.logo small{color:#EC4899}
+  .mark{background:#6D28D9;color:#fff;border:0;border-radius:14px}
+  .bar nav a{color:var(--ink)}
+  .btn{border:2px solid #E9E2F7;border-radius:16px;box-shadow:0 6px 16px rgba(109,40,217,.14);font-weight:800}
+  .btn-green{background:#6D28D9;color:#fff;border-color:#6D28D9}
+  .btn-yellow{background:#EC4899;color:#fff;border-color:#EC4899}
+  .btn-black{background:#6D28D9;color:#fff;box-shadow:0 6px 16px rgba(109,40,217,.2)}
+  .bar .btn{box-shadow:none}
+  .hero{border-bottom:0;padding-top:40px}
+  .kicker{background:#FCE7F3;color:#EC4899;border:0;border-radius:999px}
+  .hero h1{text-transform:none;letter-spacing:-.03em}
+  .hero h1 .hl{background:#FCE7F3;color:#EC4899;border-radius:14px}
+  .hero-points span{border:2px solid #E9E2F7;border-radius:999px;background:#fff}
+  .tabs{border-radius:20px;overflow:hidden;background:#fff}
+  .tab{border-right:2px solid #E9E2F7;text-transform:none}
+  .tab[aria-selected="true"]{background:#6D28D9;color:#fff}
+  .card,.result,.step,.price-card,.account-card,.agent-card,details,.modal .box{border-radius:22px}
+  .card h2,.results-head h2,section.block h2,.price-card h3,.step h3{text-transform:none}
+  label{text-transform:none;letter-spacing:0}
+  input[type="text"],select,.modal input,.agent-card input,.agent-card select{border:2px solid #DDD3F2;border-radius:14px}
+  input:focus,select:focus,button:focus-visible,a:focus-visible{outline-color:#EC4899}
+  .chip{border:2px solid #DDD3F2}
+  .chip[aria-pressed="true"]{background:#6D28D9;color:#fff;border-color:#6D28D9}
+  .counter .pill{background:#FCE7F3;border:0;border-radius:999px;color:#EC4899}
+  .counter.premium .pill{background:#6D28D9}
+  .notice{border:2px solid #F9A8D4;border-radius:16px;background:#FDF2F8}
+  .empty{border:2px dashed #C4B5FD;border-radius:22px;background:#fff}
+  .num{background:#EC4899;border-radius:10px}
+  .copy{border:0;background:#FCE7F3;color:#EC4899;border-radius:12px;box-shadow:none}
+  .copy.copied{background:#6D28D9;color:#fff}
+  .result .tags{color:#6D28D9}
+  section.block{border-top:0}
+  .step .n{color:#EC4899}
+  .price-card.premium-card{background:#6D28D9;color:#fff}
+  .price-card.premium-card .btn-yellow{background:#EC4899}
+  .unlock{border-top:2px solid rgba(255,255,255,.35)}
+  .unlock-msg.ok{color:#FCE7F3}
+  footer{background:#2E1065;margin-top:48px}
+  footer p{color:#DDD6FE}footer a{color:#F9A8D4}
+  .toast{background:#6D28D9;border:0;border-radius:16px;bottom:96px}
+  .modal{background:rgba(46,16,101,.62)}
+  .item{border:2px solid #E9E2F7;border-radius:16px;background:#F5F0FF}
+  .status-pill{border:0;background:#FCE7F3;color:#EC4899;border-radius:999px}
+  .bottom-nav{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;background:#fff;border:2px solid #E9E2F7;border-radius:22px;box-shadow:0 14px 34px rgba(109,40,217,.22);display:flex;justify-content:space-around;padding:10px 6px}
+  .bottom-nav a,.bottom-nav button{border:0;background:none;color:#6B6480;text-decoration:none;font-weight:800;font-size:13px;padding:8px 10px;border-radius:14px;font-family:inherit;cursor:pointer}
+  .bottom-nav .active{color:#6D28D9;background:#F5F0FF}
+  @media(max-width:860px){.authbar .btn{padding:8px 10px;font-size:13px}.logo{font-size:17px}}
 </style>
 </head>
 <body>
@@ -841,6 +893,11 @@ document.querySelectorAll('[data-install]').forEach(btn=>btn.addEventListener('c
 }));
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 
+</script>
+<nav class="bottom-nav" aria-label="Bottom"><a href="#top" class="active" data-bottom="home">Home</a><button type="button" id="bottomNames">Names</button><a href="#premium">Premium</a><a href="#account" id="bottomAccount">Account</a></nav>
+<script>
+document.getElementById('bottomNames').addEventListener('click',function(){document.getElementById('tab-names').click();document.getElementById('tool').scrollIntoView({behavior:'smooth'});document.querySelectorAll('.bottom-nav .active').forEach(e=>e.classList.remove('active'));this.classList.add('active')});
+document.querySelectorAll('.bottom-nav a').forEach(function(a){a.addEventListener('click',function(){document.querySelectorAll('.bottom-nav .active').forEach(e=>e.classList.remove('active'));a.classList.add('active');if(a.id==='bottomAccount'&&document.getElementById('account').classList.contains('hidden')){var b=document.getElementById('loginBtn');if(b)b.click()}})});
 </script>
 </body>
 </html>
