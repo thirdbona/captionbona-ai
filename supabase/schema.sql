@@ -51,3 +51,7 @@ revoke all on function public.cb_agent_set_premium(uuid,int) from public;
 grant execute on function public.cb_redeem_code(text) to authenticated;
 grant execute on function public.cb_agent_set_premium(uuid,int) to authenticated;
 select (select count(*) from public.cb_settings) settings,(select count(*) from public.cb_profiles) profiles,(select count(*) from public.cb_codes) codes;
+alter table public.cb_settings add column if not exists free_captions_per_day int not null default 5;
+alter table public.cb_settings add column if not exists free_names_per_day int not null default 5;
+alter table public.cb_settings add column if not exists premium_captions_per_day int not null default 0;
+alter table public.cb_settings add column if not exists premium_names_per_day int not null default 0;

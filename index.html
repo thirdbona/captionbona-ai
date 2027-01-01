@@ -350,7 +350,7 @@
           <div class="price"><span data-price-ngn>₦1,500</span> <small>/ month</small></div>
           <p style="margin:0;font-weight:700">or <span data-price-usd>$5</span> / month outside Nigeria</p>
           <ul>
-            <li>Unlimited generations on your account</li>
+            <li>Higher daily caption + name limits on your account</li>
             <li>Everything in Free</li>
             <li>Pay by bank transfer — arranged on WhatsApp</li>
             <li>Unique unlock code sent to you after payment</li>
@@ -406,6 +406,10 @@ const CONFIG = {
   PREMIUM_PRICE_NGN: 1500,
   PREMIUM_PRICE_USD: 5,
   FREE_PER_DAY: 5,
+  FREE_CAPTIONS_PER_DAY: 5,
+  FREE_NAMES_PER_DAY: 5,
+  PREMIUM_CAPTIONS_PER_DAY: 0, // 0 = unlimited
+  PREMIUM_NAMES_PER_DAY: 0, // 0 = unlimited
   // PLACEHOLDER: paste your Paystack PUBLIC key (pk_live_...) here when
   // your Paystack account is ready, then wire the button. Never put a
   // secret key (sk_...) in this file.
@@ -424,41 +428,40 @@ function todayKey(){
 function getUsage(){
   try{
     const raw = JSON.parse(localStorage.getItem(LS_USAGE) || "{}");
-    if(raw.date !== todayKey()) return {date: todayKey(), count: 0};
-    return raw;
-  }catch(e){ return {date: todayKey(), count: 0}; }
+    if(raw.date !== todayKey()) return {date: todayKey(), captions:0, names:0};
+    return {date:raw.date,captions:raw.captions??raw.count??0,names:raw.names??raw.count??0};
+  }catch(e){ return {date: todayKey(), captions:0, names:0}; }
 }
 function isPremium(){ return !!serverPremiumUntil && new Date(serverPremiumUntil)>new Date(); }
-function remaining(){
-  if(isPremium()) return Infinity;
-  return Math.max(0, CONFIG.FREE_PER_DAY - getUsage().count);
+function dailyLimit(kind){
+  if(isPremium()) return kind==="names"?CONFIG.PREMIUM_NAMES_PER_DAY:CONFIG.PREMIUM_CAPTIONS_PER_DAY;
+  return kind==="names"?CONFIG.FREE_NAMES_PER_DAY:CONFIG.FREE_CAPTIONS_PER_DAY;
 }
-function recordGeneration(){
-  if(isPremium()) return;
-  const u = getUsage(); u.count += 1;
-  localStorage.setItem(LS_USAGE, JSON.stringify(u));
+function remaining(kind="captions"){
+  const limit=dailyLimit(kind); if(!limit) return Infinity;
+  return Math.max(0, limit - (getUsage()[kind]||0));
+}
+function recordGeneration(kind="captions"){
+  const u=getUsage();u[kind]=(u[kind]||0)+1;localStorage.setItem(LS_USAGE,JSON.stringify(u));
 }
 function renderCounters(){
-  const html = isPremium()
-    ? '<span class="pill">PREMIUM</span> Unlimited generations on your account'
-    : '<span class="pill">' + remaining() + ' free left today</span> of ' + CONFIG.FREE_PER_DAY + ' free generations';
-  ["counter-captions","counter-names"].forEach(id=>{
-    const el = document.getElementById(id);
-    el.innerHTML = html;
-    el.classList.toggle("premium", isPremium());
+  [["counter-captions","captions","captions"],["counter-names","names","name generations"]].forEach(([id,kind,label])=>{
+    const el=document.getElementById(id),limit=dailyLimit(kind);
+    el.innerHTML=!limit?'<span class="pill">PREMIUM</span> Unlimited '+label+' today':'<span class="pill">'+remaining(kind)+' left today</span> of '+limit+' '+label+(isPremium()?' (Premium)':' free');
+    el.classList.toggle("premium",isPremium());
   });
 }
-function limitNoticeHTML(){
-  return 'You have used your ' + CONFIG.FREE_PER_DAY + ' free generations for today. ' +
+function limitNoticeHTML(kind="captions"){
+  return 'You have used your ' + dailyLimit(kind) + ' ' + kind + ' generations for today. ' +
     'Come back tomorrow, or get Premium (₦' + CONFIG.PREMIUM_PRICE_NGN.toLocaleString("en-NG") +
     '/month) for unlimited: <a href="https://wa.me/' + CONFIG.WHATSAPP_NUMBER +
     '?text=' + encodeURIComponent("Hello, I want CaptionBona AI Premium (₦1,500/month).") +
     '" target="_blank" rel="noopener">chat on WhatsApp</a>.';
 }
-function checkLimit(noticeId){
+function checkLimit(noticeId,kind="captions"){
   const el = document.getElementById(noticeId);
-  if(remaining() > 0){ el.classList.remove("show"); el.innerHTML = ""; return true; }
-  el.innerHTML = limitNoticeHTML();
+  if(remaining(kind) > 0){ el.classList.remove("show"); el.innerHTML = ""; return true; }
+  el.innerHTML = limitNoticeHTML(kind);
   el.classList.add("show");
   el.scrollIntoView({behavior:"smooth", block:"center"});
   return false;
@@ -645,7 +648,7 @@ function generateCaptions(){
     $("product").focus();
     return;
   }
-  if(!checkLimit("limit-captions")) return;
+  if(!checkLimit("limit-captions","captions")) return;
 
   const ctx = {
     product: product,
@@ -674,11 +677,11 @@ function generateCaptions(){
   }).join("");
 
   $("regen-captions").hidden = false;
-  recordGeneration();
+  recordGeneration("captions");
   renderCounters();
-  if(remaining() === 0 && !isPremium()){
+  if(remaining("captions") === 0){
     const el = $("limit-captions");
-    el.innerHTML = limitNoticeHTML();
+    el.innerHTML = limitNoticeHTML("captions");
     el.classList.add("show");
   }
 }
@@ -707,7 +710,7 @@ function generateNames(){
     $("keyword").focus();
     return;
   }
-  if(!checkLimit("limit-names")) return;
+  if(!checkLimit("limit-names","names")) return;
 
   const keyword = keywordRaw.split(" ").map(w => cap(w.toLowerCase())).join(" ");
   const type = $("biz-type").value;
@@ -736,11 +739,11 @@ function generateNames(){
   '<p class="hint">Ideas for: ' + escapeHTML(typeLabel) + '. Check availability on social media and at business-name registration before you commit.</p>';
 
   $("regen-names").hidden = false;
-  recordGeneration();
+  recordGeneration("names");
   renderCounters();
-  if(remaining() === 0 && !isPremium()){
+  if(remaining("names") === 0){
     const el = $("limit-names");
-    el.innerHTML = limitNoticeHTML();
+    el.innerHTML = limitNoticeHTML("names");
     el.classList.add("show");
   }
 }
@@ -776,7 +779,7 @@ async function tryUnlock(){
   msg.textContent="Checking code...";msg.className="unlock-msg";
   const {data,error}=await sb.rpc("cb_redeem_code",{p_code:entered});
   if(error){msg.textContent=error.message;msg.className="unlock-msg bad";return;}
-  serverPremiumUntil=data;msg.textContent="Premium unlocked until "+new Date(data).toLocaleDateString("en-NG")+". Unlimited generations — enjoy!";msg.className="unlock-msg ok";$("unlock-code").value="";
+  serverPremiumUntil=data;msg.textContent="Premium unlocked until "+new Date(data).toLocaleDateString("en-NG")+". Enjoy!";msg.className="unlock-msg ok";$("unlock-code").value="";
   ["limit-captions","limit-names"].forEach(id=>{$(id).classList.remove("show");$(id).innerHTML="";});
   renderCounters();toast("Premium unlocked ✓");refreshAccount();
 }
@@ -798,8 +801,8 @@ $("authSubmit").onclick=async()=>{let em=$("authEmail").value.trim(),pw=$("authP
  if(r.error)return $("authMsg").textContent=r.error.message;
  if(authMode==="signup"&&!r.data.session){$("authMsg").textContent="Check your email to confirm your account, then log in.";return}
  $("authModal").classList.remove("open");await refreshAccount();toast("Welcome to CaptionBona ✓")};
-async function loadSettings(){let{data}=await sb.from("cb_settings").select("*").eq("id",1).maybeSingle();if(!data)return;CONFIG.PREMIUM_PRICE_NGN=data.premium_price_ngn;CONFIG.PREMIUM_PRICE_USD=data.premium_price_usd;CONFIG.FREE_PER_DAY=data.free_per_day;
- document.querySelectorAll("[data-price-ngn]").forEach(e=>e.textContent="₦"+Number(data.premium_price_ngn).toLocaleString("en-NG"));document.querySelectorAll("[data-price-usd]").forEach(e=>e.textContent="$"+data.premium_price_usd);document.querySelectorAll("[data-free-limit]").forEach(e=>e.textContent=data.free_per_day);
+async function loadSettings(){let{data}=await sb.from("cb_settings").select("*").eq("id",1).maybeSingle();if(!data)return;CONFIG.PREMIUM_PRICE_NGN=data.premium_price_ngn;CONFIG.PREMIUM_PRICE_USD=data.premium_price_usd;CONFIG.FREE_PER_DAY=data.free_per_day;CONFIG.FREE_CAPTIONS_PER_DAY=data.free_captions_per_day??data.free_per_day;CONFIG.FREE_NAMES_PER_DAY=data.free_names_per_day??data.free_per_day;CONFIG.PREMIUM_CAPTIONS_PER_DAY=data.premium_captions_per_day??0;CONFIG.PREMIUM_NAMES_PER_DAY=data.premium_names_per_day??0;
+ document.querySelectorAll("[data-price-ngn]").forEach(e=>e.textContent="₦"+Number(data.premium_price_ngn).toLocaleString("en-NG"));document.querySelectorAll("[data-price-usd]").forEach(e=>e.textContent="$"+data.premium_price_usd);document.querySelectorAll("[data-free-limit]").forEach(e=>e.textContent=CONFIG.FREE_CAPTIONS_PER_DAY);
  $("whatsapp-pay").href="https://wa.me/"+CONFIG.WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hello, I want CaptionBona AI Premium (₦"+Number(data.premium_price_ngn).toLocaleString("en-NG")+"/month). Please send payment details.");renderCounters()}
 async function refreshAccount(){await loadSettings();let{data}=await sb.auth.getSession();currentUser=data.session?.user||null;serverPremiumUntil=null;
  if(!currentUser){$("authbar").innerHTML='<button class="btn" id="loginBtn">Log in</button><button class="btn btn-yellow" id="signupBtn">Sign up</button>';$("loginBtn").onclick=()=>openAuth("login");$("signupBtn").onclick=()=>openAuth("signup");$("account").classList.add("hidden");renderCounters();return}
@@ -808,7 +811,7 @@ async function refreshAccount(){await loadSettings();let{data}=await sb.auth.get
  $("authbar").innerHTML='<button class="btn" id="myAccountBtn">My account</button><button class="btn btn-yellow" id="logoutBtn">Log out</button>';
  $("myAccountBtn").onclick=()=>$("account").scrollIntoView({behavior:"smooth"});$("logoutBtn").onclick=async()=>{await sb.auth.signOut();location.reload()};
  $("account").classList.remove("hidden");
- $("accountBody").innerHTML='<div class="account-card"><h3>'+esc(prof?.full_name||"CaptionBona user")+'</h3><p>'+esc(currentUser.email)+'</p><p><span class="status-pill">'+(isPremium()?"Premium":"Free")+'</span></p><p>'+(isPremium()?"Unlimited generations until <b>"+new Date(serverPremiumUntil).toLocaleDateString("en-NG")+"</b>.":"You have "+CONFIG.FREE_PER_DAY+" free generations daily. Pay on WhatsApp, then enter your unique unlock code above.")+'</p></div>';
+ $("accountBody").innerHTML='<div class="account-card"><h3>'+esc(prof?.full_name||"CaptionBona user")+'</h3><p>'+esc(currentUser.email)+'</p><p><span class="status-pill">'+(isPremium()?"Premium":"Free")+'</span></p><p>'+(isPremium()?"Premium until <b>"+new Date(serverPremiumUntil).toLocaleDateString("en-NG")+"</b>.":"You have "+CONFIG.FREE_CAPTIONS_PER_DAY+" free captions and "+CONFIG.FREE_NAMES_PER_DAY+" free name generations daily. Pay on WhatsApp, then enter your unique unlock code above.")+'</p></div>';
  renderCounters();if(currentUser.email===AGENT_EMAIL)await loadAgent();else $("agentBody").innerHTML=""}
 function makeCode(){let a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",r=new Uint8Array(8);crypto.getRandomValues(r);let x=[...r].map(n=>a[n%a.length]).join("");return "CB-"+x.slice(0,4)+"-"+x.slice(4)}
 async function loadAgent(){let[{data:users},{data:codes},{data:set}]=await Promise.all([sb.from("cb_profiles").select("*").order("created_at",{ascending:false}),sb.from("cb_codes").select("*").order("created_at",{ascending:false}).limit(100),sb.from("cb_settings").select("*").eq("id",1).maybeSingle()]);
@@ -817,13 +820,13 @@ async function loadAgent(){let[{data:users},{data:codes},{data:set}]=await Promi
  <div class="row"><div><label>Premium duration</label><select id="codeDays"><option value="7">7 days</option><option value="30" selected>30 days / 1 month</option><option value="90">90 days / 3 months</option><option value="365">365 days / 1 year</option></select></div><div><label>How many codes?</label><input id="codeQty" type="number" min="1" max="20" value="1"></div></div>
  <label>Note / buyer email (optional)</label><input id="codeNote" placeholder="e.g. paid ₦1,500, buyer@email.com">
  <p><button class="btn btn-green" onclick="generateCodes()">Generate code</button></p><div id="newCodes"></div>
- <h4>Edit price + free limit</h4><div class="row"><div><label>Premium ₦/month</label><input id="setNgn" type="number" value="${set?.premium_price_ngn||1500}"></div><div><label>Premium $/month</label><input id="setUsd" type="number" value="${set?.premium_price_usd||5}"></div><div><label>Free/day</label><input id="setFree" type="number" value="${set?.free_per_day||5}"></div></div><p><button class="btn btn-yellow" onclick="saveSettings()">Save settings</button></p>
+ <h4>Edit prices + daily limits</h4><p class="small">For Premium limits, put 0 for unlimited.</p><div class="row"><div><label>Premium ₦/month</label><input id="setNgn" type="number" min="0" value="${set?.premium_price_ngn??1500}"></div><div><label>Premium $/month</label><input id="setUsd" type="number" min="0" value="${set?.premium_price_usd??5}"></div></div><div class="row"><div><label>Free captions/day</label><input id="setFreeCaptions" type="number" min="0" value="${set?.free_captions_per_day??set?.free_per_day??5}"></div><div><label>Free names/day</label><input id="setFreeNames" type="number" min="0" value="${set?.free_names_per_day??set?.free_per_day??5}"></div></div><div class="row"><div><label>Premium captions/day (0=unlimited)</label><input id="setPremiumCaptions" type="number" min="0" value="${set?.premium_captions_per_day??0}"></div><div><label>Premium names/day (0=unlimited)</label><input id="setPremiumNames" type="number" min="0" value="${set?.premium_names_per_day??0}"></div></div><p><button class="btn btn-yellow" onclick="saveSettings()">Save prices + limits</button></p>
  <h4>Unlock codes</h4>${(codes||[]).map(c=>`<div class="item"><span class="code">${esc(c.code)}</span> <span class="status-pill">${esc(c.status)}</span><br>${c.duration_days} days · ${esc(c.note||"")} ${c.redeemed_email?"· used by "+esc(c.redeemed_email):""}<br><span class="small">${new Date(c.created_at).toLocaleString()}</span><div class="row" style="margin-top:8px"><button class="btn" onclick="copyText('${esc(c.code)}',this)">Copy code</button>${c.status==="unused"?`<button class="btn" onclick="revokeCode('${c.id}')">Revoke</button>`:""}</div></div>`).join("")||"<p>No codes yet.</p>"}
  <h4>Users</h4>${(users||[]).map(u=>`<div class="item"><b>${esc(u.full_name||"No name")}</b><br>${esc(u.email)}<br><span class="status-pill">${u.premium_until&&new Date(u.premium_until)>new Date()?"Premium":"Free"}</span> ${u.premium_until?"until "+new Date(u.premium_until).toLocaleDateString("en-NG"):""}<div class="row" style="margin-top:8px"><button class="btn" onclick="agentPremium('${u.id}',30)">Give 30 days</button><button class="btn" onclick="agentPremium('${u.id}',0)">Remove Premium</button></div></div>`).join("")||"<p>No users yet.</p>"}</div>`}
 window.generateCodes=async()=>{let qty=Math.min(20,Math.max(1,+$("codeQty").value||1)),days=+$("codeDays").value,note=$("codeNote").value.trim(),rows=Array.from({length:qty},()=>({code:makeCode(),duration_days:days,note}));let{data,error}=await sb.from("cb_codes").insert(rows).select("*");if(error)return alert(error.message);
  $("newCodes").innerHTML=data.map(c=>`<div class="item"><span class="code">${esc(c.code)}</span><br>${c.duration_days} days Premium<div class="row" style="margin-top:8px"><button class="btn btn-yellow" onclick="copyText('${esc(c.code)}',this)">Copy code</button><a class="btn btn-green" target="_blank" href="https://wa.me/?text=${encodeURIComponent("Your CaptionBona AI Premium unlock code is "+c.code+". Log in at https://captionbona-ai.vercel.app, enter the code under Premium, and unlimited generations will start.")}">Send on WhatsApp</a></div></div>`).join("");setTimeout(loadAgent,1200)};
 window.revokeCode=async id=>{if(!confirm("Revoke this unused code?"))return;let{error}=await sb.from("cb_codes").update({status:"revoked"}).eq("id",id).eq("status","unused");alert(error?error.message:"Code revoked");loadAgent()};
-window.saveSettings=async()=>{let{error}=await sb.from("cb_settings").update({premium_price_ngn:+$("setNgn").value,premium_price_usd:+$("setUsd").value,free_per_day:+$("setFree").value,updated_at:new Date().toISOString()}).eq("id",1);alert(error?error.message:"Settings saved");refreshAccount()};
+window.saveSettings=async()=>{let vals={premium_price_ngn:+$("setNgn").value,premium_price_usd:+$("setUsd").value,free_captions_per_day:+$("setFreeCaptions").value,free_names_per_day:+$("setFreeNames").value,premium_captions_per_day:+$("setPremiumCaptions").value,premium_names_per_day:+$("setPremiumNames").value};if(Object.values(vals).some(v=>!Number.isFinite(v)||v<0))return alert("Enter numbers 0 or more.");let{error}=await sb.from("cb_settings").update({...vals,free_per_day:vals.free_captions_per_day,updated_at:new Date().toISOString()}).eq("id",1);alert(error?error.message:"Prices + limits saved");refreshAccount()};
 window.agentPremium=async(id,days)=>{let{error}=await sb.rpc("cb_agent_set_premium",{p_user:id,p_days:days});alert(error?error.message:(days?"Premium added":"Premium removed"));loadAgent()};
 sb.auth.onAuthStateChange(()=>setTimeout(refreshAccount,50));refreshAccount();
 
