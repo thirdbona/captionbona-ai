@@ -220,12 +220,14 @@
   .unlock-msg.ok{color:#FCE7F3}
   footer{background:#2E1065;margin-top:48px}
   footer p{color:#DDD6FE}footer a{color:#F9A8D4}
-  .toast{background:#6D28D9;border:0;border-radius:16px;bottom:96px}
+  .toast{background:#6D28D9;border:0;border-radius:16px;bottom:calc(92px + env(safe-area-inset-bottom));opacity:0;visibility:hidden;pointer-events:none;transform:translateX(-50%) translateY(16px);transition:opacity .2s,transform .2s,visibility .2s}
+  .toast.show{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
   .modal{background:rgba(46,16,101,.62)}
   .item{border:2px solid #E9E2F7;border-radius:16px;background:#F5F0FF}
   .status-pill{border:0;background:#FCE7F3;color:#EC4899;border-radius:999px}
-  .bottom-nav{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;background:#fff;border:2px solid #E9E2F7;border-radius:22px;box-shadow:0 14px 34px rgba(109,40,217,.22);display:flex;justify-content:space-around;padding:10px 6px}
-  .bottom-nav a,.bottom-nav button{border:0;background:none;color:#6B6480;text-decoration:none;font-weight:800;font-size:13px;padding:8px 10px;border-radius:14px;font-family:inherit;cursor:pointer}
+  .bottom-nav{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;background:#fff;border:2px solid #E9E2F7;border-radius:22px;box-shadow:0 14px 34px rgba(109,40,217,.22);display:flex;justify-content:space-around;padding:10px 6px}
+  .bottom-nav a,.bottom-nav button{flex:1 1 0;min-width:0;text-align:center;white-space:nowrap;border:0;background:none;color:#6B6480;text-decoration:none;font-weight:800;font-size:13px;padding:8px 4px;border-radius:14px;font-family:inherit;cursor:pointer}
+  section,.mini-card{scroll-margin-bottom:104px}
   .bottom-nav .active{color:#6D28D9;background:#F5F0FF}
   @media(max-width:860px){.authbar .btn{padding:8px 10px;font-size:13px}.logo{font-size:17px}}
 
