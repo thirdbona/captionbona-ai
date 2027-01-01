@@ -241,7 +241,7 @@
   .photo-preview{max-width:100%;border-radius:18px;margin-top:10px;display:none}
   .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{background:#F5F0FF;border-radius:16px;padding:14px;text-align:center}.stat b{display:block;font-size:24px;color:#6D28D9}
   @media(max-width:860px){.more-grid{grid-template-columns:1fr}.stat-grid{grid-template-columns:repeat(2,1fr)}}
-.menu-btn{border:2px solid #E9E2F7;background:#fff;color:#6D28D9;border-radius:12px;width:44px;height:44px;font-size:22px;font-weight:900;cursor:pointer}.side-menu{position:fixed;top:0;right:0;bottom:0;width:min(320px,86vw);background:#fff;z-index:80;box-shadow:-16px 0 40px rgba(46,16,101,.25);padding:20px;transform:translateX(105%);transition:transform .25s}.side-menu.open{transform:none}.side-menu a,.side-menu button{display:block;width:100%;text-align:left;padding:14px;margin:8px 0;border-radius:14px;background:#F5F0FF;color:#2E1065;text-decoration:none;font-weight:800;border:0;font:inherit;cursor:pointer}.side-menu .menu-install{background:#6D28D9;color:#fff}.menu-overlay{position:fixed;inset:0;background:rgba(46,16,101,.45);z-index:79}.menu-head{display:flex;justify-content:space-between;align-items:center}
+.menu-btn{border:2px solid #E9E2F7;background:#fff;color:#6D28D9;border-radius:12px;width:44px;height:44px;font-size:22px;font-weight:900;cursor:pointer}.side-menu{position:fixed;top:0;right:0;bottom:0;width:min(320px,86vw);background:#fff;z-index:80;box-shadow:-16px 0 40px rgba(46,16,101,.25);padding:20px;transform:translateX(105%);transition:transform .25s}.side-menu.open{transform:none}.side-menu a,.side-menu button{display:block;width:100%;text-align:left;padding:14px;margin:8px 0;border-radius:14px;background:#F5F0FF;color:#2E1065;text-decoration:none;font-weight:800;border:0;font:inherit;cursor:pointer}.side-menu .menu-install{background:#6D28D9;color:#fff}.side-menu button[hidden]{display:none}.menu-overlay{position:fixed;inset:0;background:rgba(46,16,101,.45);z-index:79}.menu-head{display:flex;justify-content:space-between;align-items:center}
 </style>
 </head>
 <body>
@@ -261,7 +261,7 @@
   </div>
 </header>
 
-<div class="menu-overlay" id="menuOverlay" hidden></div><aside class="side-menu" id="sideMenu" aria-label="Menu"><div class="menu-head"><b>Menu</b><button id="menuClose" aria-label="Close menu" style="width:auto">✕</button></div><a href="#tool">Generator</a><a href="#how">How it works</a><a href="#premium">Premium</a><a href="#account">My account</a><button class="menu-install" data-install>⬇ Install app</button></aside>
+<div class="menu-overlay" id="menuOverlay" hidden></div><aside class="side-menu" id="sideMenu" aria-label="Menu"><div class="menu-head"><b>Menu</b><button id="menuClose" aria-label="Close menu" style="width:auto">✕</button></div><a href="#tool">Generator</a><a href="#how">How it works</a><a href="#premium">Premium</a><a href="#account">My account</a><button class="menu-install" data-install>⬇ Install app</button><button id="menuLogoutBtn" hidden>Log out</button></aside>
 <main id="top">
   <div class="wrap hero">
     <span class="kicker">For WhatsApp, Instagram, TikTok &amp; X sellers</span>
@@ -934,11 +934,11 @@ async function loadSettings(){let{data}=await sb.from("cb_settings").select("*")
  document.querySelectorAll("[data-price-ngn]").forEach(e=>e.textContent="₦"+Number(data.premium_price_ngn).toLocaleString("en-NG"));document.querySelectorAll("[data-price-usd]").forEach(e=>e.textContent="$"+data.premium_price_usd);document.querySelectorAll("[data-free-limit]").forEach(e=>e.textContent=CONFIG.FREE_CAPTIONS_PER_DAY);
  $("whatsapp-pay").href="https://wa.me/"+CONFIG.WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hello, I want CaptionBona AI Premium (₦"+Number(data.premium_price_ngn).toLocaleString("en-NG")+"/month). Please send payment details.");if(data.digital_pack_url)$("digital-pack-link").href=data.digital_pack_url;if(data.paystack_public_key)$("paystack-pay").textContent="Paystack setup saved — backend verification pending";renderCounters()}
 async function refreshAccount(){await loadSettings();let{data}=await sb.auth.getSession();currentUser=data.session?.user||null;serverPremiumUntil=null;
- if(!currentUser){$("authbar").innerHTML='<button class="btn" id="loginBtn">Log in</button><button class="btn btn-yellow" id="signupBtn">Sign up</button>';$("loginBtn").onclick=()=>openAuth("login");$("signupBtn").onclick=()=>openAuth("signup");$("account").classList.add("hidden");renderCounters();return}
+ if(!currentUser){$("authbar").innerHTML='<button class="btn" id="loginBtn">Log in</button><button class="btn btn-yellow" id="signupBtn">Sign up</button>';$("loginBtn").onclick=()=>openAuth("login");$("signupBtn").onclick=()=>openAuth("signup");$("menuLogoutBtn").hidden=true;$("account").classList.add("hidden");renderCounters();return}
  await sb.from("cb_profiles").upsert({id:currentUser.id,email:currentUser.email,full_name:currentUser.user_metadata?.full_name||"",last_seen_at:new Date().toISOString()},{onConflict:"id"});
  let{data:prof}=await sb.from("cb_profiles").select("*").eq("id",currentUser.id).maybeSingle();serverPremiumUntil=currentUser.email===AGENT_EMAIL?new Date(Date.now()+864e7).toISOString():prof?.premium_until;
- $("authbar").innerHTML='<button class="btn" id="myAccountBtn">My account</button><button class="btn btn-yellow" id="logoutBtn">Log out</button>';
- $("myAccountBtn").onclick=()=>$("account").scrollIntoView({behavior:"smooth"});$("logoutBtn").onclick=async()=>{await sb.auth.signOut();location.reload()};
+ $("authbar").innerHTML='<button class="btn" id="myAccountBtn">My account</button>';
+ $("myAccountBtn").onclick=()=>$("account").scrollIntoView({behavior:"smooth"});$("menuLogoutBtn").hidden=false;$("menuLogoutBtn").onclick=async()=>{await sb.auth.signOut();location.reload()};
  $("account").classList.remove("hidden");
  $("accountBody").innerHTML='<div class="account-card"><h3>'+esc(prof?.full_name||"CaptionBona user")+'</h3><p>'+esc(currentUser.email)+'</p><p><span class="status-pill">'+(isPremium()?"Premium":"Free")+'</span></p><p>'+(isPremium()?"Premium until <b>"+new Date(serverPremiumUntil).toLocaleDateString("en-NG")+"</b>.":"You have "+CONFIG.FREE_CAPTIONS_PER_DAY+" free captions and "+CONFIG.FREE_NAMES_PER_DAY+" free name generations daily. Pay on WhatsApp, then enter your unique unlock code above.")+'</p></div>';
  renderCounters();if(currentUser.email===AGENT_EMAIL)await loadAgent();else $("agentBody").innerHTML=""}
